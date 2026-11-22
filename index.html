@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
+<head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>阿木同学财务明细</title>
 <style>
@@ -110,9 +109,9 @@
   /* 表单 */
   .form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
   .form.one{grid-template-columns:1fr}
-  .form.three{grid-template-columns:1.25fr 1fr 1fr}
-  .fld{display:flex;flex-direction:column;gap:4px}
-  .fld label{font-size:10.8px;color:var(--ink3);font-weight:600}
+  .form.three{grid-template-columns:1.3fr 1fr 1fr;align-items:end}
+  .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .fld label{font-size:10.8px;color:var(--ink3);font-weight:600;display:flex;align-items:center;gap:2px;flex-wrap:nowrap;white-space:nowrap;min-height:19px;overflow:hidden}
   .form input,.form select{
     width:100%;border:1px solid var(--line);background:#fbfdff;border-radius:9px;padding:8px 10px;
     font-family:inherit;font-size:12.5px;color:var(--ink);outline:none;transition:.15s;
@@ -240,22 +239,35 @@
   .mc-bar i{display:block;height:100%;border-radius:9px}
 
   /* 主页 · 登录 */
-  #page-main .main{position:relative;margin:-22px -18px -56px;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #page-main .main{position:relative;margin:-22px -18px -56px;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px}
   .main-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
-  .main-content{position:relative;z-index:2;text-align:center;padding:0 20px;max-width:560px}
-  .main-logo{width:80px;height:80px;margin:0 auto 20px;border-radius:24px;background:linear-gradient(135deg,#0e9f6e,#0b8a5f);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 18px 46px rgba(14,159,110,.35)}
-  .main-content h1{font-size:36px;font-weight:800;letter-spacing:1px;color:#0b2b22;margin-bottom:12px}
-  .main-sub{font-size:15px;color:#3e5c52;line-height:1.7;margin-bottom:32px}
-  .btn-login{border:none;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0e9f6e,#0b8a5f);padding:15px 58px;border-radius:99px;box-shadow:0 14px 34px rgba(14,159,110,.38);transition:.18s;letter-spacing:4px}
-  .btn-login:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(14,159,110,.46)}
-  .btn-login:active{transform:translateY(0)}
-  .main-foot{font-size:11.5px;color:#6a857b;margin-top:28px}
+  .auth-card{position:relative;z-index:2;width:min(92vw,392px);background:rgba(255,255,255,.97);border-radius:24px;padding:34px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.38);backdrop-filter:blur(6px)}
+  .auth-logo{width:64px;height:64px;margin:0 auto 16px;border-radius:20px;background:linear-gradient(135deg,#0e9f6e,#0b8a5f);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 14px 32px rgba(14,159,110,.4)}
+  .auth-title{font-size:23px;font-weight:800;letter-spacing:.5px;color:#0b2b22;text-align:center;margin:0 0 8px}
+  .auth-sub{font-size:12.5px;color:#6b8078;text-align:center;line-height:1.6;margin:0 0 22px}
+  .auth-field{display:flex;align-items:center;gap:9px;border:1px solid #d9e4de;background:#f7faf8;border-radius:12px;padding:0 13px;margin-bottom:12px;transition:.15s}
+  .auth-field:focus-within{border-color:#0e9f6e;background:#fff;box-shadow:0 0 0 3px rgba(14,159,110,.12)}
+  .auth-field .afi{font-size:15px;opacity:.7;flex:none}
+  .auth-field input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;color:#16202e;padding:13px 0;min-width:0}
+  .auth-field input::placeholder{color:#9db0a8}
+  .auth-lbl{font-size:11.5px;color:#7c918a;margin:2px 0 5px;font-weight:600}
+  .auth-err{font-size:12px;color:#dc2626;min-height:16px;margin:2px 2px 8px;line-height:1.4}
+  .auth-btn{width:100%;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0e9f6e,#0b8a5f);padding:14px;border-radius:12px;box-shadow:0 12px 26px rgba(14,159,110,.34);transition:.18s;letter-spacing:2px;margin-top:4px}
+  .auth-btn:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(14,159,110,.42)}
+  .auth-btn:active{transform:translateY(0)}
+  .auth-links{display:flex;justify-content:center;gap:18px;margin-top:16px}
+  .auth-links a{font-size:12.5px;color:#0e9f6e;cursor:pointer;font-weight:600}
+  .auth-links a:hover{text-decoration:underline}
+  .auth-q{background:#f2f7f4;border:1px dashed #bfe6d8;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#3e5c52;line-height:1.55;margin-bottom:12px}
+  .auth-q b{color:#0b2b22}
+  .main-foot{position:fixed;left:0;right:0;bottom:14px;z-index:2;text-align:center;font-size:11.5px;color:rgba(255,255,255,.62)}
   @media(max-width:540px){
-    .main-content h1{font-size:26px}
-    .main-sub{font-size:13.5px}
-    .main-logo{width:64px;height:64px;font-size:32px}
-    .btn-login{padding:13px 46px;font-size:15px}
+    .auth-card{padding:28px 22px 22px}
+    .auth-title{font-size:20px}
   }
+
+  .ldir{flex:1;padding:7px 10px;border-radius:9px;border:1px solid #e2e9f2;background:#fff;color:#5c6b7f;font-size:12.5px;font-weight:650;font-family:inherit;cursor:pointer;transition:.15s}
+  .ldir.on{border-color:#a7e0cb;background:#effcf6;color:#0a7a56}
 
   /* 首页 · 中心辐射导航 */
   .home{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;margin-top:4px}
@@ -321,40 +333,71 @@
       <svg class="main-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#d9f1e7"/>
-            <stop offset="0.55" stop-color="#eef8f3"/>
-            <stop offset="1" stop-color="#dceef6"/>
+            <stop offset="0" stop-color="#1b2b22"/>
+            <stop offset="0.5" stop-color="#26382d"/>
+            <stop offset="1" stop-color="#16211b"/>
           </linearGradient>
           <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stop-color="#0e9f6e" stop-opacity="0.16"/>
+            <stop offset="0" stop-color="#0e9f6e" stop-opacity="0.34"/>
             <stop offset="1" stop-color="#0e9f6e" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <rect width="1440" height="900" fill="url(#gbg)"/>
-        <circle cx="230" cy="150" r="130" fill="url(#glow)"/>
-        <circle cx="1230" cy="220" r="160" fill="url(#glow)"/>
-        <circle cx="720" cy="690" r="210" fill="url(#glow)"/>
-        <g stroke="#0e9f6e" stroke-opacity="0.10" stroke-width="1">
+        <circle cx="240" cy="180" r="220" fill="url(#glow)"/>
+        <circle cx="1220" cy="760" r="260" fill="url(#glow)"/>
+        <circle cx="1180" cy="170" r="150" fill="url(#glow)"/>
+        <g stroke="#7ee2bd" stroke-opacity="0.06" stroke-width="1">
           <line x1="0" y1="150" x2="1440" y2="150"/>
           <line x1="0" y1="300" x2="1440" y2="300"/>
           <line x1="0" y1="450" x2="1440" y2="450"/>
           <line x1="0" y1="600" x2="1440" y2="600"/>
+          <line x1="0" y1="750" x2="1440" y2="750"/>
         </g>
-        <polyline points="120,620 320,540 520,570 720,430 930,470 1130,310 1330,350" fill="none" stroke="#0e9f6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.32"/>
-        <polygon points="1332,268 1398,322 1346,334" fill="#0e9f6e" fill-opacity="0.45"/>
-        <text x="130" y="740" font-size="92" fill="#0e9f6e" fill-opacity="0.13">¥</text>
-        <text x="1270" y="790" font-size="120" fill="#0e9f6e" fill-opacity="0.11">¥</text>
-        <circle cx="200" cy="790" r="42" fill="none" stroke="#0e9f6e" stroke-opacity="0.22" stroke-width="3"/>
-        <circle cx="1245" cy="610" r="30" fill="none" stroke="#0e9f6e" stroke-opacity="0.22" stroke-width="3"/>
-        <circle cx="1210" cy="590" r="6" fill="#0e9f6e" fill-opacity="0.3"/>
+        <polyline points="120,640 320,560 520,590 720,450 930,490 1130,330 1330,370" fill="none" stroke="#2fbf8e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.28"/>
+        <text x="120" y="780" font-size="100" fill="#7ee2bd" fill-opacity="0.08">¥</text>
+        <text x="1250" y="310" font-size="130" fill="#7ee2bd" fill-opacity="0.07">¥</text>
+        <circle cx="210" cy="800" r="46" fill="none" stroke="#7ee2bd" stroke-opacity="0.12" stroke-width="3"/>
+        <circle cx="1240" cy="620" r="32" fill="none" stroke="#7ee2bd" stroke-opacity="0.12" stroke-width="3"/>
       </svg>
-      <div class="main-content">
-        <div class="main-logo">📊</div>
-        <h1>阿木同学财务明细</h1>
-        <div class="main-sub">记录每一笔收支 · 人情节庆 · 借款往来<br>你的个人财务驾驶舱</div>
-        <button class="btn-login" onclick="login()">登录进入</button>
-        <div class="main-foot">数据仅保存在本机浏览器 · 无需注册账号</div>
+      <div class="auth-card">
+        <div class="auth-pane" id="authLogin">
+          <div class="auth-logo">💰</div>
+          <h1 class="auth-title">阿木同学财务明细</h1>
+          <p class="auth-sub">记录每一笔收支 · 人情节庆 · 借款往来</p>
+          <div class="auth-field"><span class="afi">🔒</span><input id="loginPwd" type="password" placeholder="请输入登录密码" autocomplete="current-password"></div>
+          <div class="auth-err" id="loginErr"></div>
+          <button class="auth-btn" onclick="doLogin()">登 录</button>
+          <div class="auth-links"><a onclick="openReset()">修改密码</a></div>
+        </div>
+
+        <div class="auth-pane" id="authSetup" style="display:none">
+          <div class="auth-logo">🔐</div>
+          <h1 class="auth-title">首次使用 · 设置</h1>
+          <p class="auth-sub">设置登录密码与安全问题，安全问题用于日后修改密码</p>
+          <div class="auth-field"><span class="afi">🔒</span><input id="setupPwd1" type="password" placeholder="设置登录密码（至少 4 位）" autocomplete="new-password"></div>
+          <div class="auth-field"><span class="afi">🔒</span><input id="setupPwd2" type="password" placeholder="再次输入密码" autocomplete="new-password"></div>
+          <div class="auth-lbl">安全问题</div>
+          <div class="auth-field"><span class="afi">❓</span><input id="setupQ" placeholder="例如：我的出生城市是？"></div>
+          <div class="auth-lbl">安全问题答案</div>
+          <div class="auth-field"><span class="afi">✍️</span><input id="setupAns" placeholder="请输入答案（请牢记）"></div>
+          <div class="auth-err" id="setupErr"></div>
+          <button class="auth-btn" onclick="doSetup()">完成设置</button>
+        </div>
+
+        <div class="auth-pane" id="authReset" style="display:none">
+          <div class="auth-logo">🔑</div>
+          <h1 class="auth-title">修改密码</h1>
+          <p class="auth-sub">回答首次设置的安全问题，答案正确才能修改</p>
+          <div class="auth-q">安全问题：<b id="resetQText">—</b></div>
+          <div class="auth-field"><span class="afi">✍️</span><input id="resetAns" placeholder="请输入安全问题答案"></div>
+          <div class="auth-field"><span class="afi">🔒</span><input id="resetPwd1" type="password" placeholder="新密码（至少 4 位）" autocomplete="new-password"></div>
+          <div class="auth-field"><span class="afi">🔒</span><input id="resetPwd2" type="password" placeholder="再次输入新密码" autocomplete="new-password"></div>
+          <div class="auth-err" id="resetErr"></div>
+          <button class="auth-btn" onclick="doReset()">确认修改</button>
+          <div class="auth-links"><a onclick="showAuth('login')">返回登录</a></div>
+        </div>
       </div>
+      <div class="main-foot">数据仅保存在本机浏览器 · 密码与安全问题仅存本地</div>
     </div>
   </section>
 
@@ -481,9 +524,10 @@
             <div class="seg" data-flow="today" onclick="setFlowFilter('today')">今天</div>
             <div class="seg" data-flow="week" onclick="setFlowFilter('week')">本周</div>
             </div>
+          <div id="flowFormWrap" style="display:none">
           <div class="form three">
             <div class="fld">
-              <label>方向 / 分类 <button class="cfg-btn" onclick="openCfg('flow')">管理</button></label>
+              <label>方向 / 分类 <span id="fDirHint" style="font-size:10.5px;color:#0a7a56;font-weight:600">收入</span> <button class="cfg-btn" onclick="openCfg('flow')">管理</button></label>
               <select id="fType"></select>
             </div>
             <div class="fld">
@@ -497,7 +541,7 @@
           </div>
           <div class="form">
             <div class="fld">
-              <label>支付方式 · 入账账户</label>
+              <label>支付方式 · 入账账户 <button class="cfg-btn" onclick="openAcctMgr()">管理</button></label>
               <select id="fPay"></select>
             </div>
           </div>
@@ -507,7 +551,18 @@
               <input id="fNote" placeholder="例如：午餐、地铁月卡、工资到账…">
             </div>
           </div>
+          <div class="form one">
+            <div class="fld">
+              <label>上传凭据 <span style="font-size:10.5px;color:#94a3b8;font-weight:400">（可多张，点击缩略图查看大图）</span></label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="mini" onclick="document.getElementById('fProofFile').click()">＋ 上传凭据</button>
+                <div id="fProofThumbs" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+              </div>
+              <input type="file" id="fProofFile" accept="image/*" multiple style="display:none">
+            </div>
+          </div>
           <button class="btn-add" onclick="addFlow()">＋ 添加一笔</button>
+          </div>
           <div class="list" id="flowList" style="margin-top:11px"></div>
         </section>
 
@@ -625,10 +680,16 @@
             <div class="seg" data-loan="lend" onclick="setLoanFilter('lend')">我借出</div>
             <div class="seg" data-loan="borrow" onclick="setLoanFilter('borrow')">我借入</div>
             <div class="seg" data-loan="open" onclick="setLoanFilter('open')">未结清</div>
-            </div>
+            <div class="seg" data-loan="closed" onclick="setLoanFilter('closed')">已结清</div>
+          </div>
+          <div class="segs" id="loanSubRow" style="display:none;margin-top:6px">
+            <div class="seg on" data-loansub="lend" onclick="setLoanSub('lend')">借出</div>
+            <div class="seg" data-loansub="borrow" onclick="setLoanSub('borrow')">借入</div>
+          </div>
+          <div id="loanFormWrap" style="display:none">
           <div class="form three">
             <div class="fld">
-              <label>方向 / 事件 <button class="cfg-btn" onclick="openCfg('loan')">管理</button></label>
+              <label>方向 / 事件 <span id="lDirHint" style="font-size:10.5px;color:#0a7a56;font-weight:600">我借出</span> <button class="cfg-btn" onclick="openCfg('loan',loanDir)">管理</button></label>
               <select id="lType"></select>
             </div>
             <div class="fld">
@@ -658,7 +719,7 @@
           </div>
           <div class="form one">
             <div class="fld">
-              <label>借款资金 · 入账账户</label>
+              <label>借款资金 · 入账账户 <button class="cfg-btn" onclick="openAcctMgr()">管理</button></label>
               <select id="lPay"></select>
             </div>
           </div>
@@ -672,14 +733,22 @@
               <input id="lRAmt" type="number" placeholder="0.00" min="0" step="0.01">
             </div>
             <div class="fld">
-              <label>还款方式（选填）</label>
-              <select id="lRMethod">
-                <option value="">不填</option>
-                <option>微信</option><option>支付宝</option><option>现金</option><option>工商银行</option><option>邮储银行</option><option>建设银行</option><option>农业银行</option><option>中国银行</option><option>招商银行</option><option>其他银行卡</option>
-              </select>
+              <label>还款方式 <button class="cfg-btn" onclick="openAcctMgr()">管理</button></label>
+              <select id="lRMethod"></select>
+            </div>
+          </div>
+          <div class="form one">
+            <div class="fld">
+              <label>还款凭证 <span style="font-size:10.5px;color:#94a3b8;font-weight:400">（可多张，点击缩略图查看大图）</span></label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="mini" onclick="document.getElementById('lProofFile').click()">＋ 上传凭证</button>
+                <div id="lProofThumbs" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+              </div>
+              <input type="file" id="lProofFile" accept="image/*" multiple style="display:none">
             </div>
           </div>
           <button class="btn-add b" onclick="addLoan()">＋ 登记借款</button>
+          </div>
           <div class="list" id="loanList" style="margin-top:11px"></div>
         </section>
 
@@ -798,9 +867,11 @@
             <div class="seg" data-gift="send" onclick="setGiftFilter('send')">送礼</div>
             <div class="seg pk" data-gift="unsettled" onclick="setGiftFilter('unsettled')">待回礼</div>
             </div>
+          <div id="giftFormWrap">
+          <div id="giftFormBody" style="display:none">
           <div class="form three">
             <div class="fld">
-              <label>方向 / 事件 <button class="cfg-btn" onclick="openCfg('gift')">管理</button></label>
+              <label>事件 <span id="gDirHint" style="font-size:10.5px;color:#0a7a56;font-weight:600">收礼</span> <button class="cfg-btn" onclick="openCfg('gift',giftDir)">管理</button></label>
               <select id="gType"></select>
             </div>
             <div class="fld">
@@ -817,8 +888,8 @@
               <label>对方姓名</label>
               <input id="gPerson" placeholder="例如：张伟">
             </div>
-            <div class="fld">
-              <label>是否待回礼</label>
+            <div class="fld" id="gSettledFld">
+              <label id="gSettledLabel">是否待回礼</label>
               <select id="gSettled">
                 <option value="1">已回礼</option>
                 <option value="0">待回礼</option>
@@ -827,8 +898,18 @@
           </div>
           <div class="form one">
             <div class="fld">
-              <label>支付方式 · 入账账户</label>
+              <label>支付方式 · 入账账户 <button class="cfg-btn" onclick="openAcctMgr()">管理</button></label>
               <select id="gPay"></select>
+            </div>
+          </div>
+          <div class="form one">
+            <div class="fld">
+              <label>上传凭证 <span style="font-size:10.5px;color:#94a3b8;font-weight:400">（可多张，点击缩略图查看大图）</span></label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="mini" onclick="document.getElementById('gProofFile').click()">＋ 上传凭证</button>
+                <div id="gProofThumbs" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+              </div>
+              <input type="file" id="gProofFile" accept="image/*" multiple style="display:none">
             </div>
           </div>
           <div class="form">
@@ -842,6 +923,8 @@
             </div>
           </div>
           <button class="btn-add pk" onclick="addGift()">＋ 记一笔礼金</button>
+          </div>
+          </div>
           <div class="list" id="giftList" style="margin-top:11px"></div>
         </section>
 
@@ -960,7 +1043,7 @@
     <button class="btn btn-ghost" style="width:100%;margin-top:2px" onclick="addRepayRow()">＋ 添加一笔中途还款</button>
     <div class="modal-btns">
       <button class="btn btn-ghost" onclick="closeModal()">取消</button>
-      <button class="btn btn-main" onclick="confirmRepay()">确认还款</button>
+      <button class="btn btn-main" id="rpOk" onclick="confirmRepay()">确认还款</button>
     </div>
   </div>
 </div>
@@ -1056,7 +1139,7 @@ function acctList(){
   }
   return a;
 }
-function acctSave(a){try{localStorage.setItem(ACCT_KEY,JSON.stringify(a));}catch(e){}}
+function acctSave(a){try{localStorage.setItem(ACCT_KEY,JSON.stringify(a));}catch(e){} if(window.__syncPush) window.__syncPush();}
 function acctIndex(name){return acctList().findIndex(x=>x.name===name);}
 function acctApply(name,delta){
   const a=acctList();
@@ -1083,20 +1166,38 @@ const CFG_DEFAULT={
       {n:'工资',i:'💼'},{n:'兼职',i:'🧾'},{n:'理财',i:'📈'},{n:'红包',i:'🧧'},{n:'其他',i:'📌'}
     ]
   },
-  gift:[
-    {k:'wedding',n:'婚礼',i:'💍'},{k:'fullmoon',n:'满月',i:'👶'},
-    {k:'zhou',n:'周岁',i:'🎈'},{k:'zhou10',n:'十周岁',i:'🎊'},
-    {k:'birthday',n:'生日',i:'🎂'},{k:'house',n:'乔迁',i:'🏠'},
-    {k:'business',n:'开业',i:'🎉'},{k:'funeral',n:'丧事',i:'🕯️'},
-    {k:'festival',n:'节日',i:'🧧'},{k:'school',n:'升学',i:'🎓'},
-    {k:'other',n:'其他',i:'📝'}
-  ],
-  loan:[
-    {k:'urgent',n:'应急周转',i:'💵'},{k:'renovate',n:'装修',i:'🔨'},
-    {k:'medical',n:'医疗',i:'💊'},{k:'tuition',n:'学费',i:'📚'},
-    {k:'shopping',n:'购物',i:'🛍️'},{k:'car',n:'买车',i:'🚗'},
-    {k:'house',n:'买房',i:'🏠'},{k:'other',n:'其他',i:'📝'}
-  ]
+  gift:{
+    receive:[
+      {k:'wedding',n:'婚礼',i:'💍'},{k:'fullmoon',n:'满月',i:'👶'},
+      {k:'zhou',n:'周岁',i:'🎈'},{k:'zhou10',n:'十周岁',i:'🎊'},
+      {k:'birthday',n:'生日',i:'🎂'},{k:'house',n:'乔迁',i:'🏠'},
+      {k:'business',n:'开业',i:'🎉'},{k:'funeral',n:'丧事',i:'🕯️'},
+      {k:'festival',n:'节日',i:'🧧'},{k:'school',n:'升学',i:'🎓'},
+      {k:'other',n:'其他',i:'📝'}
+    ],
+    send:[
+      {k:'wedding',n:'婚礼',i:'💍'},{k:'fullmoon',n:'满月',i:'👶'},
+      {k:'zhou',n:'周岁',i:'🎈'},{k:'zhou10',n:'十周岁',i:'🎊'},
+      {k:'birthday',n:'生日',i:'🎂'},{k:'house',n:'乔迁',i:'🏠'},
+      {k:'business',n:'开业',i:'🎉'},{k:'funeral',n:'丧事',i:'🕯️'},
+      {k:'festival',n:'节日',i:'🧧'},{k:'school',n:'升学',i:'🎓'},
+      {k:'other',n:'其他',i:'📝'}
+    ]
+  },
+  loan:{
+    lend:[
+      {k:'urgent',n:'应急周转',i:'💵'},{k:'renovate',n:'装修',i:'🔨'},
+      {k:'medical',n:'医疗',i:'💊'},{k:'tuition',n:'学费',i:'📚'},
+      {k:'shopping',n:'购物',i:'🛍️'},{k:'car',n:'买车',i:'🚗'},
+      {k:'house',n:'买房',i:'🏠'},{k:'other',n:'其他',i:'📝'}
+    ],
+    borrow:[
+      {k:'urgent',n:'应急周转',i:'💵'},{k:'renovate',n:'装修',i:'🔨'},
+      {k:'medical',n:'医疗',i:'💊'},{k:'tuition',n:'学费',i:'📚'},
+      {k:'shopping',n:'购物',i:'🛍️'},{k:'car',n:'买车',i:'🚗'},
+      {k:'house',n:'买房',i:'🏠'},{k:'other',n:'其他',i:'📝'}
+    ]
+  }
 };
 const DIR_LABEL={
   flow:{expense:'支出',income:'收入'},
@@ -1111,11 +1212,16 @@ function cfgList(mod,dir){
   if(!state.optCfg) state.optCfg={};
   if(!state.optCfg[mod]) state.optCfg[mod]=JSON.parse(JSON.stringify(CFG_DEFAULT[mod]));
 
-  if(mod==='flow'){
-    if(!Array.isArray(state.optCfg.flow[dir])){
-      state.optCfg.flow[dir]=JSON.parse(JSON.stringify(CFG_DEFAULT.flow[dir]));
+  if(mod==='flow'||mod==='loan'||mod==='gift'){
+    if(Array.isArray(state.optCfg[mod])){
+      const old=state.optCfg[mod];
+      state.optCfg[mod]={};
+      DIR_KEYS[mod].forEach(k=>{ state.optCfg[mod][k]=JSON.parse(JSON.stringify(old)); });
     }
-    return state.optCfg.flow[dir];
+    if(!Array.isArray(state.optCfg[mod][dir])){
+      state.optCfg[mod][dir]=JSON.parse(JSON.stringify(CFG_DEFAULT[mod][dir]));
+    }
+    return state.optCfg[mod][dir];
   }
   if(!Array.isArray(state.optCfg[mod])){
     state.optCfg[mod]=JSON.parse(JSON.stringify(CFG_DEFAULT[mod]));
@@ -1134,7 +1240,15 @@ function catIcon(cat){
 }
 
 /* 事件 key → [名称,图标] */
-function evInfo(mod,key){
+function evInfo(mod,key,dir){
+  if(mod==='loan'||mod==='gift'){
+    const dirs=dir?[dir]:DIR_KEYS[mod];
+    for(const d of dirs){
+      const f=cfgList(mod,d).find(x=>x.k===key);
+      if(f) return [f.n,f.i||'📌'];
+    }
+    return ['其他','📝'];
+  }
   const arr=cfgList(mod);
   const f=arr.find(x=>x.k===key);
   return f?[f.n,f.i||'📌']:['其他','📝'];
@@ -1157,10 +1271,24 @@ function typeOptions(mod,selDir,selKey){
   return html;
 }
 
-
+/* 借款事件：只列指定方向的事件 */
+function loanTypeOptions(dir,selKey){
+  const arr=cfgList('loan',dir);
+  return arr.map(e=>`<option value="${e.k}"${String(selKey)===String(e.k)?' selected':''}>${e.i||'📌'} ${e.n}</option>`).join('');
+}
+/* 礼金事件：只列指定方向的事件 */
+function giftTypeOptions(dir,selKey){
+  const arr=cfgList('gift',dir);
+  return arr.map(e=>`<option value="${e.k}"${String(selKey)===String(e.k)?' selected':''}>${e.i||'📌'} ${e.n}</option>`).join('');
+}
+/* 收支分类：只列指定方向的分类 */
+function flowTypeOptions(dir,selKey){
+  const arr=cfgList('flow',dir);
+  return arr.map(e=>`<option value="${e.n}"${String(selKey)===String(e.n)?' selected':''}>${e.i||'📌'} ${e.n}</option>`).join('');
+}
 
 let state = load();
-let flowFilter='all', loanFilter='all', giftFilter='all', repayTarget=null, currentPage='home';
+let flowFilter='all', loanFilter='all', giftFilter='all', repayTarget=null, currentPage='home', loanDir='lend', giftDir='receive', loanSub='lend';
 
 function load(){
   try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);
@@ -1175,7 +1303,7 @@ function load(){
   d.loans=d.loans.map(fixLoan);
   return d;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} if(window.__syncPush) window.__syncPush();}
 function resetAll(){
   if(!confirm('确定恢复为示例数据吗？当前修改会被覆盖。')) return;
   state=JSON.parse(JSON.stringify(DEFAULT));save();renderAll();toast('已恢复示例数据');
@@ -1205,10 +1333,81 @@ function switchPage(p){
   if(foot) foot.style.display=showTop?'':'none';
   window.scrollTo({top:0,behavior:'smooth'});
   if(p==='overview') setTimeout(drawChart,60);
+  if(p==='main') initAuth();
 }
 function goHome(){ switchPage('home'); }
 function goMain(){ switchPage('main'); }
-function login(){ switchPage('home'); }
+
+/* ===== 登录 / 密码 / 安全问题 ===== */
+const AUTH_KEY='am_auth_v1';
+function authGet(){try{const r=localStorage.getItem(AUTH_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function authSave(o){try{localStorage.setItem(AUTH_KEY,JSON.stringify(o));}catch(e){} if(window.__syncPush) window.__syncPush();}
+function showAuth(pane){
+  const map={login:'authLogin',setup:'authSetup',reset:'authReset'};
+  Object.keys(map).forEach(k=>{const el=document.getElementById(map[k]);if(el)el.style.display=(k===pane?'block':'none');});
+  ['loginErr','setupErr','resetErr'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='';});
+  if(pane==='reset'){
+    const a=authGet();
+    const q=document.getElementById('resetQText');
+    if(q) q.textContent=(a&&a.question)?a.question:'—';
+  }
+}
+function initAuth(){
+  const a=authGet();
+  if(!a||!a.pwd) showAuth('setup'); else showAuth('login');
+}
+function doSetup(){
+  const p1=document.getElementById('setupPwd1').value;
+  const p2=document.getElementById('setupPwd2').value;
+  const q=document.getElementById('setupQ').value.trim();
+  const ans=document.getElementById('setupAns').value.trim();
+  const err=document.getElementById('setupErr');
+  if(p1.length<4){err.textContent='密码至少 4 位';return;}
+  if(p1!==p2){err.textContent='两次输入的密码不一致';return;}
+  if(!q){err.textContent='请填写安全问题';return;}
+  if(!ans){err.textContent='请填写安全问题答案';return;}
+  authSave({pwd:p1,question:q,answer:ans,created:Date.now()});
+  document.getElementById('setupPwd1').value='';document.getElementById('setupPwd2').value='';
+  document.getElementById('setupQ').value='';document.getElementById('setupAns').value='';
+  showAuth('login');
+  if(typeof toast==='function') toast('设置成功，请使用新密码登录');
+}
+function doLogin(){
+  const a=authGet();
+  if(!a||!a.pwd){showAuth('setup');return;}
+  const pwd=document.getElementById('loginPwd').value;
+  const err=document.getElementById('loginErr');
+  if(!pwd){err.textContent='请输入密码';return;}
+  if(pwd!==a.pwd){err.textContent='密码错误，请重试';return;}
+  document.getElementById('loginPwd').value='';
+  err.textContent='';
+  switchPage('home');
+}
+function openReset(){
+  const a=authGet();
+  if(!a||!a.pwd){showAuth('setup');return;}
+  showAuth('reset');
+}
+function doReset(){
+  const a=authGet();
+  if(!a||!a.pwd){showAuth('setup');return;}
+  const ans=document.getElementById('resetAns').value.trim();
+  const p1=document.getElementById('resetPwd1').value;
+  const p2=document.getElementById('resetPwd2').value;
+  const err=document.getElementById('resetErr');
+  if(!ans){err.textContent='请输入安全问题答案';return;}
+  if(ans!==a.answer){err.textContent='安全问题答案不正确，无法修改密码';return;}
+  if(p1.length<4){err.textContent='新密码至少 4 位';return;}
+  if(p1!==p2){err.textContent='两次输入的新密码不一致';return;}
+  a.pwd=p1;
+  delete a.user;
+  authSave(a);
+  document.getElementById('resetAns').value='';
+  document.getElementById('resetPwd1').value='';document.getElementById('resetPwd2').value='';
+  showAuth('login');
+  if(typeof toast==='function') toast('密码已修改，请用新密码登录');
+}
+function login(){ doLogin(); }
 
 /* ================= 收支摘要 ================= */
 function renderFlowSummary(){
@@ -1260,20 +1459,21 @@ function renderFlowSummary(){
 function renderTypeSelects(){
   const f=document.getElementById('fType');
   if(f){
+    const fdir=(flowFilter==='income')?'income':'expense';
     const cur=f.value;
-    f.innerHTML=typeOptions('flow','expense',null);
+    f.innerHTML=flowTypeOptions(fdir,null);
     if(cur){ const o=[...f.options].find(x=>x.value===cur); if(o) f.value=cur; }
   }
   const l=document.getElementById('lType');
   if(l){
     const cur=l.value;
-    l.innerHTML=typeOptions('loan','lend',null);
+    l.innerHTML=loanTypeOptions(loanDir,null);
     if(cur){ const o=[...l.options].find(x=>x.value===cur); if(o) l.value=cur; }
   }
   const g=document.getElementById('gType');
   if(g){
     const cur=g.value;
-    g.innerHTML=typeOptions('gift','receive',null);
+    g.innerHTML=giftTypeOptions(giftDir,null);
     if(cur){ const o=[...g.options].find(x=>x.value===cur); if(o) g.value=cur; }
   }
   ['fPay','gPay','lPay'].forEach(sid=>{
@@ -1284,19 +1484,60 @@ function renderTypeSelects(){
       if(fcur){ const o=[...fp.options].find(x=>x.value===fcur); if(o) fp.value=fcur; }
     }
   });
+  const rm=document.getElementById('lRMethod');
+  if(rm){
+    const rcur=rm.value;
+    rm.innerHTML='<option value="">不填</option>'+payOptions(rcur);
+    if(rcur){ const o=[...rm.options].find(x=>x.value===rcur); if(o) rm.value=rcur; }
+  }
+}
+/* 切换借款方向：事件下拉只显示该方向（方向跟随上方筛选） */
+function setLoanDir(d){
+  loanDir=(d==='borrow')?'borrow':'lend';
+  const hint=document.getElementById('lDirHint');
+  if(hint) hint.textContent=loanDir==='borrow'?'我借入':'我借出';
+  const l=document.getElementById('lType');
+  if(l) l.innerHTML=loanTypeOptions(loanDir,null);
+}
+/* 切换礼金方向：事件下拉只显示该方向；送礼无待回礼概念 */
+function setGiftDir(d){
+  const nd=(d==='send')?'send':'receive';
+  if(giftFilter!=='receive'&&giftFilter!=='send'){ setGiftFilter(nd); return; }
+  giftDir=nd;
+  document.querySelectorAll('#page-gift .ldir').forEach(b=>b.classList.toggle('on',b.getAttribute('data-gd')===giftDir));
+  const g=document.getElementById('gType');
+  if(g) g.innerHTML=giftTypeOptions(giftDir,null);
+  const gh=document.getElementById('gDirHint');
+  if(gh) gh.textContent=(giftDir==='send')?'送礼':'收礼';
+  const sf=document.getElementById('gSettledFld');
+  if(sf) sf.style.display='';
+  syncGiftSettledUI(giftDir);
+}
+
+let __gSettledDir=null;
+function syncGiftSettledUI(dir){
+  const isSend=dir==='send';
+  const lb=document.getElementById('gSettledLabel');
+  if(lb) lb.textContent=isSend?'是否已收回':'是否待回礼';
+  const sel=document.getElementById('gSettled');
+  if(sel&&sel.options.length>=2){
+    sel.options[0].text=isSend?'已收回':'已回礼';
+    sel.options[1].text=isSend?'未收回':'待回礼';
+    if(__gSettledDir!==dir){ sel.value=isSend?'0':'1'; __gSettledDir=dir; }
+  }
 }
 
 /* ================= 选项管理（增删改） ================= */
 let cfgMod='flow', cfgDir='expense';
 
-function openCfg(mod){
+function openCfg(mod,dir){
   cfgMod=mod||'flow';
-  cfgDir=DIR_KEYS[cfgMod][0];
+  cfgDir=dir||DIR_KEYS[cfgMod][0];
   let old=document.getElementById('cfgMask'); if(old) old.remove();
 
   const mask=document.createElement('div');
   mask.id='cfgMask';
-  mask.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,20,30,.46);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto';
+  mask.style.cssText='position:fixed;inset:0;z-index:10003;background:rgba(10,20,30,.46);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto';
   mask.innerHTML=`<div style="width:min(96vw,470px);max-height:88vh;display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 16px 52px rgba(0,0,0,.3);overflow:hidden;margin:auto">
     <div style="padding:15px 17px 10px;border-bottom:1px solid #eef3f8;flex:none">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
@@ -1313,10 +1554,11 @@ function openCfg(mod){
   </div>`;
   document.body.appendChild(mask);
 
-  mask.querySelector('#cfgClose').onclick=()=>mask.remove();
-  mask.onclick=e=>{if(e.target===mask)mask.remove();};
+  const closeCfg=()=>{ mask.remove(); const f=window.__cfgAfter; window.__cfgAfter=null; if(typeof f==='function') f(); };
+  mask.querySelector('#cfgClose').onclick=closeCfg;
+  mask.onclick=e=>{if(e.target===mask)closeCfg();};
   mask.querySelector('#cfgAdd').onclick=()=>cfgAdd();
-  mask.querySelector('#cfgNew').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();cfgAdd();}};
+  mask.querySelector('#cfgNew').onkeydown=null;
 
   renderCfg();
 }
@@ -1326,9 +1568,10 @@ function renderCfg(){
   const titles={flow:'收入支出 · 方向/分类',loan:'借款还款 · 方向/事件',gift:'人情礼金 · 方向/事件'};
   mask.querySelector('#cfgTitle').textContent=titles[cfgMod];
 
-  // 方向切换
+  // 方向切换（借款 / 礼金：只管理当前方向，不显示另一方向）
   const dirs=mask.querySelector('#cfgDirs');
-  dirs.innerHTML=DIR_KEYS[cfgMod].map(dk=>{
+  const dirKeys=(cfgMod==='loan'||cfgMod==='gift')?[cfgDir]:DIR_KEYS[cfgMod];
+  dirs.innerHTML=dirKeys.map(dk=>{
     const on=dk===cfgDir;
     return `<button class="cfg-dir" data-d="${dk}" style="flex:1;padding:7px 10px;border-radius:9px;border:1px solid ${on?'#a7e0cb':'#e2e9f2'};background:${on?'#effcf6':'#fff'};color:${on?'#0a7a56':'#5c6b7f'};font-size:12.5px;font-weight:650;font-family:inherit;cursor:pointer">${DIR_LABEL[cfgMod][dk]}</button>`;
   }).join('');
@@ -1417,6 +1660,90 @@ function syncRename(mod,dir,oldName,newName){
   }
 }
 
+/* ================= 入账账户管理（借款） ================= */
+function openAcctMgr(){
+  let old=document.getElementById('acctMask'); if(old) old.remove();
+  const mask=document.createElement('div');
+  mask.id='acctMask';
+  mask.style.cssText='position:fixed;inset:0;z-index:10002;background:rgba(10,20,30,.46);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto';
+  mask.innerHTML=`<div style="width:min(96vw,440px);max-height:88vh;display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 16px 52px rgba(0,0,0,.3);overflow:hidden;margin:auto">
+    <div style="padding:14px 16px 10px;border-bottom:1px solid #eef3f8;display:flex;align-items:center;justify-content:space-between;flex:none">
+      <div style="font-size:15px;font-weight:750;color:#16202e">管理入账账户</div>
+      <button id="acctClose" style="width:27px;height:27px;border-radius:50%;border:none;background:#f1f5f9;color:#64748b;font-size:14px;cursor:pointer">✕</button>
+    </div>
+    <div id="acctMgrList" style="flex:1;overflow-y:auto;padding:8px 16px"></div>
+    <div style="padding:10px 16px 14px;border-top:1px solid #eef3f8;flex:none;display:flex;gap:8px">
+      <input id="acctMgrNew" placeholder="新账户名称，如：招商银行" style="flex:1;box-sizing:border-box;padding:9px 11px;border:1px solid #d7e0ea;border-radius:9px;font-size:13px;font-family:inherit;outline:none">
+      <button id="acctMgrAdd" style="padding:9px 15px;border-radius:9px;border:none;background:linear-gradient(135deg,#34d399,#0ea472);color:#fff;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap">＋ 添加</button>
+    </div>
+  </div>`;
+  document.body.appendChild(mask);
+  const closeAcct=()=>{ mask.remove(); const f=window.__acctAfter; window.__acctAfter=null; if(typeof f==='function') f(); };
+  mask.querySelector('#acctClose').onclick=closeAcct;
+  mask.onclick=e=>{if(e.target===mask)closeAcct();};
+  mask.querySelector('#acctMgrAdd').onclick=acctMgrAdd;
+  mask.querySelector('#acctMgrNew').onkeydown=null;
+  renderAcctMgr();
+}
+function renderAcctMgr(){
+  const box=document.getElementById('acctMgrList'); if(!box) return;
+  const list=acctList();
+  if(!list.length){ box.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:24px 0">暂无账户，请在下方添加</div>'; return; }
+  box.innerHTML=list.map((a,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #eef3f8">
+      <span style="font-size:16px;flex:none">${a.icon||'💳'}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:#16202e;font-weight:600">${esc(a.name)}</div>
+        <div style="font-size:11px;color:#94a3b8">余额 ${fmt(a.balance)}</div>
+      </div>
+      <button class="acct-e" data-i="${i}" style="border:1px solid #dbe7f3;background:#f7fbff;color:#3b82f6;font-size:11px;font-weight:600;font-family:inherit;border-radius:7px;padding:4px 9px;cursor:pointer">修改</button>
+      <button class="acct-d" data-i="${i}" style="border:1px solid #ffd9d9;background:#fff6f6;color:#dc2626;font-size:11px;font-weight:600;font-family:inherit;border-radius:7px;padding:4px 9px;cursor:pointer">删除</button>
+    </div>`).join('');
+  box.querySelectorAll('.acct-e').forEach(b=>{
+    b.onclick=()=>{
+      const i=Number(b.getAttribute('data-i'));
+      const list=acctList(); const cur=list[i]; if(!cur) return;
+      const nv=prompt('修改账户名称（当前：'+cur.name+'）', cur.name);
+      if(nv===null) return;
+      const t=nv.trim();
+      if(!t){toast('名称不能为空');return;}
+      if(list.some((x,j)=>j!==i&&x.name===t)){toast('该账户已存在');return;}
+      const oldName=cur.name;
+      cur.name=t; acctSave(list);
+      ['flows','loans','gifts'].forEach(k=>{ (state[k]||[]).forEach(r=>{ if(r.pay===oldName) r.pay=t; }); });
+      save(); renderAcctMgr(); renderTypeSelects(); toast('已修改为「'+t+'」');
+    };
+  });
+  box.querySelectorAll('.acct-d').forEach(b=>{
+    b.onclick=()=>{
+      const i=Number(b.getAttribute('data-i'));
+      const list=acctList(); const cur=list[i]; if(!cur) return;
+      if(list.length<=1){toast('至少保留一个账户');return;}
+      confirmDelete({
+        title:'删除入账账户',
+        lines:[['账户',cur.name],['余额',fmt(cur.balance)]],
+        desc:'删除后该账户不再出现在入账选择中，已有记录保留。',
+        onOk:()=>{
+          const l2=acctList().filter((x,j)=>j!==i);
+          acctSave(l2); save(); renderAcctMgr(); renderTypeSelects();
+          toast('已删除「'+cur.name+'」');
+        }
+      });
+    };
+  });
+}
+function acctMgrAdd(){
+  const inp=document.getElementById('acctMgrNew'); if(!inp) return;
+  const t=(inp.value||'').trim();
+  if(!t){toast('请输入账户名称');return;}
+  const list=acctList();
+  if(list.some(x=>x.name===t)){toast('该账户已存在');return;}
+  const kind=/(卡|银行|存折)/.test(t)?'bank':/(微信)/.test(t)?'wechat':/(支付宝)/.test(t)?'alipay':/(现金)/.test(t)?'cash':'bank';
+  list.push({name:t,icon:t.slice(0,1)||'💳',kind,balance:0});
+  acctSave(list); inp.value=''; renderAcctMgr(); renderTypeSelects();
+  toast('已添加「'+t+'」');
+}
+
 function afterCfgChange(){
   renderTypeSelects();
   renderFlow();renderFlowSummary();renderLoans();renderGifts();
@@ -1501,7 +1828,7 @@ function renderBrowse(){
         <div class="row-ic ${l.dir==='lend'?'ln':'bw'}">${l.dir==='lend'?'↗':'↙'}</div>
         <div class="row-b">
           <div class="row-t">${esc(l.person)}<span class="pill ${st.cls}">${st.txt}</span>
-            <span style="font-size:10px;color:#94a3b8;font-weight:500">${l.dir==='lend'?'我借出':'我借入'}${l.ev&&l.ev!=='other'?' · '+evInfo('loan',l.ev)[0]:''}</span>
+            <span style="font-size:10px;color:#94a3b8;font-weight:500">${l.dir==='lend'?'我借出':'我借入'}${l.ev&&l.ev!=='other'?' · '+evInfo('loan',l.ev,l.dir)[0]:''}</span>
           </div>
           <div class="row-m"><span>${l.date}${l.due?' → 约定 '+l.due:''}</span>${l.pay?'<span>💳 '+esc(l.pay)+'</span>':''}${l.note?'<span>'+esc(l.note)+'</span>':''}</div>
           <div class="row-m" style="margin-top:3px">已还 ${fmt(l.paid)} / ${fmt(l.amount)}${left>0?' · 余 '+fmt(left):''}</div>
@@ -1523,10 +1850,10 @@ function renderBrowse(){
 
   else{
     let list=state.gifts.slice().sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:0);
-    list=list.filter(g=>browseMatch(kw,[g.person,g.note,g.gift,evInfo('gift',g.ev)[0],g.dir==='receive'?'收礼':'送礼',g.date,g.amount]));
+    list=list.filter(g=>browseMatch(kw,[g.person,g.note,g.gift,evInfo('gift',g.ev,g.dir)[0],g.dir==='receive'?'收礼':'送礼',g.date,g.amount]));
     let rec=0,snd=0,un=0;
     html=list.map(g=>{
-      const ev=evInfo('gift',g.ev);
+      const ev=evInfo('gift',g.ev,g.dir);
       if(g.dir==='receive')rec+=g.amount;else snd+=g.amount;
       if(g.settled===false)un++;
       return `<div class="row">
@@ -1535,7 +1862,7 @@ function renderBrowse(){
           <div class="row-t">${esc(g.person)}
             <span class="pill ${g.dir==='receive'?'ok':'over'}">${g.dir==='receive'?'收礼':'送礼'}</span>
             <span style="font-size:10px;color:#94a3b8;font-weight:500">${ev[0]}</span>
-            ${g.settled===false?'<span class="pill no">待回礼</span>':''}
+            ${g.settled===false?`<span class="pill no">${g.dir==='send'?'未收回':'待回礼'}</span>`:''}
           </div>
           <div class="row-m"><span>${g.date}</span>${g.pay?'<span>💳 '+esc(g.pay)+'</span>':''}${g.gift?'<span>🎁 '+esc(g.gift)+'</span>':''}${g.note?'<span>'+esc(g.note)+'</span>':''}</div>
         </div>
@@ -1543,7 +1870,7 @@ function renderBrowse(){
           <div class="row-amt ${g.dir==='receive'?'pos':'neg'}">${g.dir==='receive'?'+':'−'}${fmt(g.amount)}</div>
           <div class="browse-ops">
             <button class="mini" onclick="editGift(${g.id})">编辑</button>
-            <button class="mini" onclick="toggleGiftSettled(${g.id})">${g.settled===false?'标记已还':'设为待回'}</button>
+            <button class="mini" onclick="toggleGiftSettled(${g.id})">${g.dir==='send'?(g.settled===false?'标记已收回':'设为未收回'):(g.settled===false?'标记已还':'设为待回')}</button>
             <button class="mini danger" onclick="delGift(${g.id})">删除</button>
           </div>
         </div>
@@ -1592,6 +1919,14 @@ function renderDate(){
 function setFlowFilter(f){
   flowFilter=f;
   document.querySelectorAll('[data-flow]').forEach(el=>el.classList.toggle('on',el.dataset.flow===f));
+  const fw=document.getElementById('flowFormWrap');
+  if(fw) fw.style.display=(f==='income'||f==='expense')?'':'none';
+  if(f==='income'||f==='expense'){
+    const ft=document.getElementById('fType');
+    if(ft) ft.innerHTML=flowTypeOptions(f,null);
+    const fh=document.getElementById('fDirHint');
+    if(fh) fh.textContent=(f==='income')?'收入':'支出';
+  }
   renderFlow();
 }
 function filteredFlows(){
@@ -1614,7 +1949,7 @@ function renderFlow(){
           <div class="row-t">${esc(f.cat)}
             <span class="pill ${f.kind==='income'?'ok':'over'}">${f.kind==='income'?'收入':'支出'}</span>
           </div>
-          <div class="row-m"><span>${f.date}</span>${f.pay?'<span>💳 '+esc(f.pay)+'</span>':''}${f.note?'<span>'+esc(f.note)+'</span>':''}</div>
+          <div class="row-m"><span>${f.date}</span>${f.pay?'<span>💳 '+esc(f.pay)+'</span>':''}${f.note?'<span>'+esc(f.note)+'</span>':''}${(f.proof&&f.proof.length)?`<span style="display:inline-flex;gap:3px;vertical-align:middle">${f.proof.map((p,pi)=>`<img src="${p}" onclick="viewProofByFlow(${f.id},${pi})" title="查看凭据" style="width:30px;height:30px;object-fit:cover;border-radius:5px;border:1px solid #e2e9f2;cursor:zoom-in;vertical-align:middle">`).join('')}</span>`:''}</div>
         </div>
         <div class="row-amt ${f.kind==='income'?'pos':'neg'}">${f.kind==='income'?'+':'−'}${fmt(f.amount)}</div>
         <div class="row-ops">
@@ -1628,18 +1963,18 @@ function renderFlow(){
 }
 function addFlow(){
   const sel=document.getElementById('fType');
-  const opt=sel.options[sel.selectedIndex]||sel.options[0];
-  const kind=opt?opt.getAttribute('data-dir'):'expense';
-  const cat=opt?opt.getAttribute('data-key'):'其他';
+  const kind=(flowFilter==='income')?'income':'expense';
+  const cat=sel.value||'其他';
   const amt=parseFloat(document.getElementById('fAmt').value);
   const date=document.getElementById('fDate').value||ymd(TODAY);
   const note=document.getElementById('fNote').value.trim();
   const payment=(document.getElementById('fPay')?document.getElementById('fPay').value:'')||'';
   if(!amt||amt<=0){toast('请输入有效金额');return;}
-  state.flows.push({id:Date.now(),kind,cat,amount:amt,date,note,pay:payment});
+  state.flows.push({id:Date.now(),kind,cat,amount:amt,date,note,pay:payment,proof:fProofImgs.slice()});
   acctApply(payment, kind==='expense'?(-amt):amt);
   save();
   document.getElementById('fAmt').value='';document.getElementById('fNote').value='';
+  fProofImgs=[];renderFProofThumbs();
   renderFlow();renderFlowSummary();renderOverview();renderReview('flow');drawChart();
   toast('已添加 '+(kind==='income'?'收入':'支出')+' '+fmt(amt)+(payment?'（'+payment+'）':''));
 }
@@ -1677,11 +2012,11 @@ const EDIT_INPUT='width:100%;box-sizing:border-box;padding:9px 10px;border:1px s
 function editFlow(id){
   const f=state.flows.find(x=>x.id===id);
   if(!f){toast('记录不存在');return;}
-  const opts=typeOptions('flow',f.kind,f.cat);
+  const opts=flowTypeOptions(f.kind,f.cat);
   const payOpts=acctList().map(a=>'<option value="'+esc(a.name)+'"'+(a.name===f.pay?' selected':'')+'>'+(a.icon||'')+' '+esc(a.name)+'</option>').join('');
   const fields=`
     <div style="grid-column:1/-1">
-      <div style="${EDIT_LABEL}">方向 / 分类</div>
+      <div style="${EDIT_LABEL}">方向 / 分类 <span style="color:#0a7a56;font-weight:600">${f.kind==='income'?'收入':'支出'}</span></div>
       <select id="efType" style="${EDIT_INPUT}">${opts}</select>
     </div>
     <div>
@@ -1702,16 +2037,15 @@ function editFlow(id){
     </div>`;
   buildEditMask('efMask','编辑收支记录','#dcfce7',fields,(mask,close)=>{
     const sel=mask.querySelector('#efType');
-    const opt=sel.options[sel.selectedIndex];
     const nAmt=parseFloat(mask.querySelector('#efAmt').value);
     const nDate=mask.querySelector('#efDate').value;
-    const nKind=opt.getAttribute('data-dir')||'expense';
+    const nKind=f.kind;
     const nPay=(mask.querySelector('#efPay')?mask.querySelector('#efPay').value:'')||'';
     if(!nDate){toast('请选择日期');return false;}
     if(!nAmt||nAmt<=0){toast('请输入有效金额');return false;}
     if(f.pay) acctApply(f.pay, f.kind==='expense'?f.amount:(-f.amount));
     f.kind=nKind;
-    f.cat=opt.getAttribute('data-key')||'其他';
+    f.cat=sel.value||'其他';
     f.amount=nAmt;
     f.date=nDate;
     f.pay=nPay;
@@ -1727,11 +2061,12 @@ function editFlow(id){
 function editLoan(id){
   const l=state.loans.find(x=>x.id===id);
   if(!l){toast('记录不存在');return;}
-  const opts=typeOptions('loan',l.dir,l.ev||'other');
+  const opts=loanTypeOptions(l.dir,l.ev||'other');
   const lPayOpts=payOptions(l.pay);
+  let elProof=(l.proof||[]).slice();
   const fields=`
     <div style="grid-column:1/-1">
-      <div style="${EDIT_LABEL}">方向 / 事件</div>
+      <div style="${EDIT_LABEL}">方向 / 事件 <button type="button" id="elCfgBtn" style="border:1px solid #dbe7f3;background:#f7fbff;color:#3b82f6;font-size:10.2px;font-weight:650;font-family:inherit;border-radius:6px;padding:2px 7px;cursor:pointer;margin-left:5px;vertical-align:middle">管理</button></div>
       <select id="elType" style="${EDIT_INPUT}">${opts}</select>
     </div>
     <div>
@@ -1755,17 +2090,28 @@ function editLoan(id){
       <input id="elNote" value="${esc(l.note||'')}" style="${EDIT_INPUT}">
     </div>
     <div style="grid-column:1/-1">
-      <div style="${EDIT_LABEL}">借款资金 · 入账账户</div>
+      <div style="${EDIT_LABEL}">借款资金 · 入账账户 <button type="button" id="elAcctBtn" style="border:1px solid #dbe7f3;background:#f7fbff;color:#3b82f6;font-size:10.2px;font-weight:650;font-family:inherit;border-radius:6px;padding:2px 7px;cursor:pointer;margin-left:5px;vertical-align:middle">管理</button></div>
       <select id="elPay" style="${EDIT_INPUT}">${lPayOpts||''}</select>
     </div>
     <div style="grid-column:1/-1">
       <div style="${EDIT_LABEL}">中途还款（可添加多笔）</div>
       <div id="elRepayRows"></div>
       <button type="button" id="elAddRepay" style="width:100%;padding:9px;border-radius:9px;border:1px dashed #93c5fd;background:#f5faff;color:#2563eb;font-size:12.4px;font-weight:650;cursor:pointer;font-family:inherit">＋ 添加一笔中途还款</button>
+    </div>
+    <div style="grid-column:1/-1">
+      <div style="${EDIT_LABEL}">借款凭证 <span style="font-size:10.5px;color:#94a3b8;font-weight:400">（可多张，点击缩略图查看大图）</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" id="elProofAdd" style="padding:7px 12px;border:1px dashed #cfe0f0;background:#f7fbff;color:#0e9f6e;border-radius:9px;font-size:12px;font-weight:650;font-family:inherit;cursor:pointer">＋ 上传凭证</button>
+        <div id="elProofThumbs" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+      <input type="file" id="elProofFile" accept="image/*" multiple style="display:none">
+    </div>
+    <div style="grid-column:1/-1">
+      <button type="button" id="elPrint" style="width:100%;padding:10px;border-radius:9px;border:1px solid #cfe0f0;background:#f7fbff;color:#2563eb;font-size:12.8px;font-weight:650;cursor:pointer;font-family:inherit">🖨 打印预览</button>
     </div>`;
   const editMask=buildEditMask('elMask','编辑借款记录','#dbeafe',fields,(mask,close)=>{
     const sel=mask.querySelector('#elType');
-    const opt=sel.options[sel.selectedIndex];
+    const nDir=l.dir;
     const nPerson=mask.querySelector('#elPerson').value.trim();
     const nAmt=parseFloat(mask.querySelector('#elAmt').value);
     const nDate=mask.querySelector('#elDate').value;
@@ -1781,11 +2127,10 @@ function editLoan(id){
     });
     nPaid=Math.round(nPaid*100)/100;
     if(nPaid>nAmt){toast('中途还款总额 '+fmt(nPaid)+' 不能超过借款金额 '+fmt(nAmt));return false;}
-    const nDir=opt.getAttribute('data-dir')||'lend';
     const nPay=(mask.querySelector('#elPay')?mask.querySelector('#elPay').value:'')||'';
     if(l.pay) acctApply(l.pay, l.dir==='lend'?l.amount:(-l.amount));
     l.dir=nDir;
-    l.ev=opt.getAttribute('data-key')||'other';
+    l.ev=sel.value||'other';
     l.person=nPerson;
     l.amount=nAmt;
     l.repays=nRepays;
@@ -1794,6 +2139,7 @@ function editLoan(id){
     l.due=mask.querySelector('#elDue').value||'';
     l.note=mask.querySelector('#elNote').value.trim();
     l.pay=nPay;
+    l.proof=elProof.slice();
     acctApply(nPay, nDir==='lend'?(-nAmt):nAmt);
     save();
     renderLoans();renderSummary();renderOverview();renderReview('loan');refreshBrowseIfOpen();
@@ -1804,6 +2150,148 @@ function editLoan(id){
   if(initRows.length) initRows.forEach(r=>addElRepayRow(rowsBox,r.date,r.amount,r.method));
   else addElRepayRow(rowsBox,'','','微信');
   editMask.querySelector('#elAddRepay').onclick=()=>addElRepayRow(rowsBox,'','','微信');
+
+  editMask.querySelector('#elCfgBtn').onclick=()=>{
+    const sel=editMask.querySelector('#elType');
+    const cur=sel.value;
+    openCfg('loan',l.dir);
+    window.__cfgAfter=()=>{
+      if(!document.body.contains(editMask)) return;
+      sel.innerHTML=loanTypeOptions(l.dir,cur);
+      if([...sel.options].some(o=>o.value===cur)) sel.value=cur;
+    };
+  };
+  editMask.querySelector('#elAcctBtn').onclick=()=>{
+    const sel=editMask.querySelector('#elPay');
+    const cur=sel?sel.value:'';
+    openAcctMgr();
+    window.__acctAfter=()=>{
+      if(!document.body.contains(editMask)||!sel) return;
+      sel.innerHTML=payOptions(cur);
+      if([...sel.options].some(o=>o.value===cur)) sel.value=cur;
+    };
+  };
+
+  const elProofBox=editMask.querySelector('#elProofThumbs');
+  const renderElProof=()=>{
+    elProofBox.innerHTML=elProof.map((src,i)=>`
+      <span style="position:relative;display:inline-block">
+        <img src="${src}" data-pv="${i}" style="width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid #e2e9f2;cursor:zoom-in;display:block">
+        <button type="button" data-del="${i}" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:none;background:#ef4444;color:#fff;font-size:11px;line-height:1;cursor:pointer;padding:0">×</button>
+      </span>`).join('');
+    elProofBox.querySelectorAll('[data-pv]').forEach(el=>{el.onclick=()=>viewProof(elProof,Number(el.dataset.pv));});
+    elProofBox.querySelectorAll('[data-del]').forEach(el=>{el.onclick=()=>{elProof.splice(Number(el.dataset.del),1);renderElProof();};});
+  };
+  renderElProof();
+  const elProofFile=editMask.querySelector('#elProofFile');
+  editMask.querySelector('#elProofAdd').onclick=()=>elProofFile.click();
+  elProofFile.addEventListener('change',()=>{
+    [...elProofFile.files].forEach(file=>compressImage(file,d=>{elProof.push(d);renderElProof();}));
+    elProofFile.value='';
+  });
+
+  editMask.querySelector('#elPrint').onclick=()=>{
+    const nRepays=[];
+    [...editMask.querySelectorAll('#elRepayRows [data-erow]')].forEach(r=>{
+      const amt=parseFloat(r.querySelector('.er-amt').value);
+      if(!amt||amt<=0)return;
+      nRepays.push({date:r.querySelector('.er-date').value||'',amount:Math.round(amt*100)/100,method:r.querySelector('.er-method').value||'其他'});
+    });
+    openLoanPrint({
+      dir:l.dir,
+      ev:editMask.querySelector('#elType').value||'other',
+      person:editMask.querySelector('#elPerson').value.trim(),
+      amount:parseFloat(editMask.querySelector('#elAmt').value)||0,
+      date:editMask.querySelector('#elDate').value||'',
+      due:editMask.querySelector('#elDue').value||'',
+      note:editMask.querySelector('#elNote').value.trim(),
+      pay:(editMask.querySelector('#elPay')||{}).value||'',
+      repays:nRepays,
+      paid:Math.round(nRepays.reduce((s,r)=>s+r.amount,0)*100)/100,
+      proof:elProof.slice()
+    });
+  };
+}
+
+/* ===== 借款单打印预览 ===== */
+function openLoanPrint(o){
+  const w=window.open('','_blank');
+  if(!w){toast('浏览器拦截了打印窗口，请允许弹出窗口后重试');return;}
+  const dirTxt=o.dir==='lend'?'借出':'借入';
+  const evName=evInfo('loan',o.ev,o.dir)[0];
+  const paid=Number(o.paid||0);
+  const rest=Math.max(0,Number(o.amount||0)-paid);
+  const money=n=>Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const repays=o.repays||[];
+  const rowsHtml=repays.length?repays.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.date||'—')}</td><td>${esc(r.method||'—')}</td><td class="r">${money(r.amount)}</td></tr>`).join('')
+    :'<tr><td colspan="4" class="c muted">暂无中途还款</td></tr>';
+  const proofHtml=(o.proof||[]).length?`<div class="pf-wrap">${o.proof.map((p,i)=>`<div class="pf"><img src="${p}"><div class="pfi">凭证 ${i+1}</div></div>`).join('')}</div>`:'<div class="muted">无</div>';
+  const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>借款单-${esc(o.person||'')}</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:26px 18px 60px;background:#eef2f7;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1b2733}
+    .bar{max-width:780px;margin:0 auto 14px;display:flex;gap:10px;justify-content:flex-end}
+    .bar button{padding:9px 18px;border-radius:9px;border:1px solid #cbd8e6;background:#fff;color:#33465c;font-size:13px;font-weight:650;font-family:inherit;cursor:pointer}
+    .bar button.pri{background:linear-gradient(135deg,#34d399,#0ea472);border-color:transparent;color:#fff}
+    .sheet{max-width:780px;margin:0 auto;background:#fff;border-radius:6px;padding:34px 40px 40px;box-shadow:0 10px 34px rgba(20,40,60,.12)}
+    h1{margin:0 0 4px;font-size:23px;letter-spacing:6px;text-align:center;font-weight:700}
+    .sub{text-align:center;color:#7c8b9c;font-size:12px;margin-bottom:22px}
+    table.info{width:100%;border-collapse:collapse;margin-bottom:18px}
+    table.info th{width:110px;text-align:left;font-size:13px;color:#5a6b7d;font-weight:600;padding:8px 10px;background:#f6f9fc;border:1px solid #e3ebf3}
+    table.info td{font-size:13.5px;padding:8px 10px;border:1px solid #e3ebf3}
+    table.list{width:100%;border-collapse:collapse;margin-bottom:18px}
+    table.list th,table.list td{border:1px solid #e3ebf3;padding:7px 9px;font-size:12.8px}
+    table.list th{background:#f6f9fc;color:#5a6b7d;font-weight:650}
+    table.list td.r{text-align:right}
+    table.list td.c{text-align:center}
+    .muted{color:#94a3b8}
+    .sec-t{font-size:13px;font-weight:700;color:#33465c;margin:0 0 8px}
+    .pf-wrap{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+    .pf{border:1px solid #e3ebf3;border-radius:8px;padding:6px;background:#fafcfe}
+    .pf img{display:block;max-width:210px;max-height:210px;object-fit:contain}
+    .pfi{font-size:11px;color:#8a98a8;text-align:center;padding-top:4px}
+    .sign{display:flex;justify-content:space-between;margin-top:34px;font-size:13px;color:#5a6b7d}
+    .sign div{width:46%}
+    .sign .line{margin-top:26px;border-top:1px solid #cfdae6;padding-top:6px}
+    .foot{margin-top:22px;text-align:center;font-size:11px;color:#a3b1c0}
+    @media print{
+      body{background:#fff;padding:0}
+      .bar{display:none}
+      .sheet{box-shadow:none;border-radius:0;max-width:none;padding:10mm 12mm}
+      @page{size:A4;margin:12mm}
+    }
+  </style></head><body>
+    <div class="bar"><button class="pri" onclick="window.print()">🖨 打印</button><button onclick="window.close()">关闭</button></div>
+    <div class="sheet">
+      <h1>借 款 单</h1>
+      <div class="sub">打印时间：${new Date().toLocaleString('zh-CN')}</div>
+      <table class="info">
+        ${row('方向 / 事件', dirTxt+' · '+esc(evName))}
+        ${row('对方姓名', esc(o.person||'—'))}
+        ${row('借款金额', '¥ '+money(o.amount)+' 元')}
+        ${row('借款日期', esc(o.date||'—'))}
+        ${row('约定还款日', esc(o.due||'—'))}
+        ${row('资金账户', esc(o.pay||'—'))}
+        ${row('已还金额', '¥ '+money(paid)+' 元')}
+        ${row('未还余额', '¥ '+money(rest)+' 元')}
+        ${row('摘要', esc(o.note||'—'))}
+      </table>
+      <div class="sec-t">中途还款明细</div>
+      <table class="list">
+        <thead><tr><th style="width:44px">序号</th><th>还款时间</th><th>还款方式</th><th style="width:120px">金额（元）</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="sec-t">凭证</div>
+      ${proofHtml}
+      <div class="sign">
+        <div><div class="line">借款人（签字）：</div></div>
+        <div><div class="line">出借人（签字）：</div></div>
+      </div>
+      <div class="foot">本单据由「阿木同学财务明细」生成</div>
+    </div>
+  </body></html>`);
+  w.document.close();
 }
 function addElRepayRow(box,date,amt,method){
   const d=document.createElement('div');
@@ -1858,13 +2346,27 @@ function delFlow(id){
 function setLoanFilter(f){
   loanFilter=f;
   document.querySelectorAll('[data-loan]').forEach(el=>el.classList.toggle('on',el.dataset.loan===f));
+  const sub=document.getElementById('loanSubRow');
+  if(sub) sub.style.display=(f==='open'||f==='closed')?'flex':'none';
+  const fw=document.getElementById('loanFormWrap');
+  if(fw) fw.style.display=(f==='lend'||f==='borrow')?'':'none';
+  if(f==='lend'||f==='borrow') setLoanDir(f);
+  else if(f==='open'||f==='closed') setLoanDir(loanSub);
+  renderLoans();
+}
+/* 未结清/已结清视图下切换借出/借入 */
+function setLoanSub(d){
+  loanSub=(d==='borrow')?'borrow':'lend';
+  document.querySelectorAll('[data-loansub]').forEach(el=>el.classList.toggle('on',el.dataset.loansub===loanSub));
+  if(loanFilter==='open'||loanFilter==='closed') setLoanDir(loanSub);
   renderLoans();
 }
 function filteredLoans(){
   let list=state.loans.slice();
   if(loanFilter==='lend') list=list.filter(x=>x.dir==='lend');
   else if(loanFilter==='borrow') list=list.filter(x=>x.dir==='borrow');
-  else if(loanFilter==='open') list=list.filter(x=>x.paid<x.amount);
+  else if(loanFilter==='open') list=list.filter(x=>x.paid<x.amount&&x.dir===loanSub);
+  else if(loanFilter==='closed') list=list.filter(x=>x.paid>=x.amount&&x.dir===loanSub);
   return list.sort((a,b)=>b.date.localeCompare(a.date));
 }
 function loanStatus(l){
@@ -1891,7 +2393,7 @@ function renderLoans(){
             <div style="height:100%;width:${pct}%;background:${st.cls==='over'?'#ef4444':st.cls==='ok'?'#0ea472':'#3b82f6'};border-radius:9px;transition:width .4s"></div>
           </div>
           <div class="row-m" style="margin-top:3px">已还 ${fmt(l.paid)} / ${fmt(l.amount)}${left>0?' · 余 '+fmt(left):''}</div>
-          ${(l.repays&&l.repays.length)?`<div style="margin-top:4px;display:flex;flex-direction:column;gap:2px;align-items:flex-start">${l.repays.map((r,i)=>`<span style="font-size:10.4px;color:#64748b">↩ 第${i+1}笔 · ${r.date||'—'} · ${fmt(r.amount)} · ${esc(r.method||'—')} <button class="mini danger" style="font-size:9.5px;padding:1px 6px" onclick="delRepay(${l.id},${i})">删</button></span>`).join('')}</div>`:''}
+          ${(l.repays&&l.repays.length)?`<div style="margin-top:4px;display:flex;flex-direction:column;gap:2px;align-items:flex-start">${l.repays.map((r,i)=>`<span style="font-size:10.4px;color:#64748b">↩ 第${i+1}笔 · ${r.date||'—'} · ${fmt(r.amount)} · ${esc(r.method||'—')} <button class="mini danger" style="font-size:9.5px;padding:1px 6px" onclick="delRepay(${l.id},${i})">删</button>${(r.proof&&r.proof.length)?`<span style="display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle">${r.proof.map((p,pi)=>`<img src="${p}" onclick="viewProofByLoan(${l.id},${i},${pi})" title="查看凭证" style="width:32px;height:32px;object-fit:cover;border-radius:6px;border:1px solid #e2e9f2;cursor:zoom-in;vertical-align:middle">`).join('')}</span>`:''}</span>`).join('')}</div>`:''}
         </div>
         <div style="text-align:right">
           <div class="row-amt ${l.dir==='lend'?'pos':'neg'}">${fmt(l.amount)}</div>
@@ -1907,11 +2409,136 @@ function renderLoans(){
   document.getElementById('loanTag').textContent=list.length+' 笔';
   const bl=document.getElementById('badge-loan'); if(bl) bl.textContent=state.loans.length;
 }
+/* ===== 还款凭证（上传 / 缩略图 / 大图查看） ===== */
+let lProofImgs=[];
+function compressImage(file,cb){
+  const rd=new FileReader();
+  rd.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=1200;
+      let w=img.width,h=img.height;
+      if(w>max||h>max){const s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s);}
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      cb(c.toDataURL('image/jpeg',0.72));
+    };
+    img.src=e.target.result;
+  };
+  rd.readAsDataURL(file);
+}
+function renderProofThumbs(){
+  const box=document.getElementById('lProofThumbs'); if(!box) return;
+  box.innerHTML=lProofImgs.map((src,i)=>`
+    <div style="position:relative;width:58px;height:58px;flex:none">
+      <img src="${src}" onclick="viewProof(lProofImgs,${i})" style="width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block">
+      <button type="button" onclick="delProofImg(${i})" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:none;background:#ef4444;color:#fff;font-size:10px;line-height:1;cursor:pointer;display:grid;place-items:center">✕</button>
+    </div>`).join('');
+}
+function delProofImg(i){ lProofImgs.splice(i,1); renderProofThumbs(); }
+/* 单独对话框查看凭证大图 */
+function viewProof(list,idx){
+  if(!Array.isArray(list)||!list.length) return;
+  let cur=idx||0;
+  let old=document.getElementById('proofMask'); if(old) old.remove();
+  const mask=document.createElement('div');
+  mask.id='proofMask';
+  mask.style.cssText='position:fixed;inset:0;z-index:10005;background:rgba(8,14,22,.85);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto';
+  const close=()=>{mask.remove();document.removeEventListener('keydown',onEsc);};
+  const onEsc=e=>{if(e.key==='Escape')close();};
+  const draw=()=>{
+    mask.innerHTML=`<div style="max-width:94vw;display:flex;flex-direction:column;gap:10px;align-items:center">
+      <img src="${list[cur]}" style="max-width:92vw;max-height:78vh;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.5);object-fit:contain;background:#fff">
+      <div style="display:flex;gap:10px;align-items:center">
+        <button type="button" class="mini" id="pvPrev" style="padding:7px 14px">‹ 上一张</button>
+        <span style="color:#dbe6f0;font-size:12px">${cur+1} / ${list.length}</span>
+        <button type="button" class="mini" id="pvNext" style="padding:7px 14px">下一张 ›</button>
+        <button type="button" class="mini danger" id="pvClose" style="padding:7px 14px">关闭</button>
+      </div></div>`;
+    mask.querySelector('#pvClose').onclick=close;
+    const p=mask.querySelector('#pvPrev'),n=mask.querySelector('#pvNext');
+    p.style.visibility=list.length>1?'visible':'hidden';
+    n.style.visibility=list.length>1?'visible':'hidden';
+    p.onclick=()=>{cur=(cur-1+list.length)%list.length;draw();};
+    n.onclick=()=>{cur=(cur+1)%list.length;draw();};
+  };
+  draw();
+  mask.onclick=e=>{if(e.target===mask)close();};
+  document.addEventListener('keydown',onEsc);
+  document.body.appendChild(mask);
+}
+/* 从借款列表里查看某笔还款的凭证 */
+function viewProofByLoan(id,ri,pi){
+  const l=state.loans.find(x=>x.id===id);
+  const r=l&&l.repays&&l.repays[ri];
+  if(r&&Array.isArray(r.proof)&&r.proof.length) viewProof(r.proof,pi);
+}
+(function(){
+  const f=document.getElementById('lProofFile');
+  if(!f) return;
+  f.addEventListener('change',()=>{
+    [...f.files].forEach(file=>{
+      if(!/^image\//.test(file.type)) return;
+      compressImage(file,d=>{lProofImgs.push(d);renderProofThumbs();});
+    });
+    f.value='';
+  });
+})();
+/* ===== 收支凭据（上传 / 缩略图 / 大图查看） ===== */
+let fProofImgs=[];
+function renderFProofThumbs(){
+  const box=document.getElementById('fProofThumbs'); if(!box) return;
+  box.innerHTML=fProofImgs.map((src,i)=>`
+    <div style="position:relative;width:58px;height:58px;flex:none">
+      <img src="${src}" onclick="viewProof(fProofImgs,${i})" style="width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block">
+      <button type="button" onclick="delFProofImg(${i})" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:none;background:#ef4444;color:#fff;font-size:10px;line-height:1;cursor:pointer;display:grid;place-items:center">✕</button>
+    </div>`).join('');
+}
+function delFProofImg(i){ fProofImgs.splice(i,1); renderFProofThumbs(); }
+function viewProofByFlow(id,pi){
+  const f=state.flows.find(x=>x.id===id);
+  if(f&&Array.isArray(f.proof)&&f.proof.length) viewProof(f.proof,pi);
+}
+(function(){
+  const f=document.getElementById('fProofFile');
+  if(!f) return;
+  f.addEventListener('change',()=>{
+    [...f.files].forEach(file=>{
+      if(!/^image\//.test(file.type)) return;
+      compressImage(file,d=>{fProofImgs.push(d);renderFProofThumbs();});
+    });
+    f.value='';
+  });
+})();
+/* ===== 礼金凭证（上传 / 缩略图 / 大图查看） ===== */
+let gProofImgs=[];
+function renderGProofThumbs(){
+  const box=document.getElementById('gProofThumbs'); if(!box) return;
+  box.innerHTML=gProofImgs.map((src,i)=>`
+    <div style="position:relative;width:58px;height:58px;flex:none">
+      <img src="${src}" onclick="viewProof(gProofImgs,${i})" style="width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block">
+      <button type="button" onclick="delGProofImg(${i})" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:none;background:#ef4444;color:#fff;font-size:10px;line-height:1;cursor:pointer;display:grid;place-items:center">✕</button>
+    </div>`).join('');
+}
+function delGProofImg(i){ gProofImgs.splice(i,1); renderGProofThumbs(); }
+function viewProofByGift(id,pi){
+  const g=state.gifts.find(x=>x.id===id);
+  if(g&&Array.isArray(g.proof)&&g.proof.length) viewProof(g.proof,pi);
+}
+(function(){
+  const f=document.getElementById('gProofFile');
+  if(!f) return;
+  f.addEventListener('change',()=>{
+    [...f.files].forEach(file=>{
+      if(!/^image\//.test(file.type)) return;
+      compressImage(file,d=>{gProofImgs.push(d);renderGProofThumbs();});
+    });
+    f.value='';
+  });
+})();
 function addLoan(){
-  const lsel=document.getElementById('lType');
-  const lopt=lsel.options[lsel.selectedIndex]||lsel.options[0];
-  const dir=lopt?lopt.getAttribute('data-dir'):'lend';
-  const lev=lopt?lopt.getAttribute('data-key'):'other';
+  const dir=loanDir;
+  const lev=document.getElementById('lType').value||'other';
   const person=document.getElementById('lPerson').value.trim();
   const amt=parseFloat(document.getElementById('lAmt').value);
   const date=document.getElementById('lDate').value||ymd(TODAY);
@@ -1926,7 +2553,7 @@ function addLoan(){
   let repays=[],paid=0;
   if(rAmt&&rAmt>0){
     if(rAmt>amt){toast('中途还款金额不能超过借款金额');return;}
-    repays=[{date:rDate||date,amount:Math.round(rAmt*100)/100,method:rMethod||'其他'}];
+    repays=[{date:rDate||date,amount:Math.round(rAmt*100)/100,method:rMethod||'其他',proof:lProofImgs.slice()}];
     paid=repays[0].amount;
   }
   state.loans.push({id:Date.now(),dir,ev:lev,person,amount:amt,paid,repays,date,due,note,pay:payment});
@@ -1935,6 +2562,7 @@ function addLoan(){
   document.getElementById('lPerson').value='';document.getElementById('lAmt').value='';
   document.getElementById('lDue').value='';document.getElementById('lNote').value='';
   document.getElementById('lRDate').value='';document.getElementById('lRAmt').value='';document.getElementById('lRMethod').value='';
+  lProofImgs=[];renderProofThumbs();
   renderLoans();renderSummary();renderOverview();renderReview('loan');
   toast('已登记 '+(dir==='lend'?'借出':'借入')+' '+fmt(amt)+(payment?'（'+payment+'）':'')+(paid>0?'，含中途还款 '+fmt(paid)+'（'+(rMethod||'其他')+'）':''));
 }
@@ -1988,10 +2616,8 @@ function addRepayRow(date,amt,method){
         <input type="number" min="0" step="0.01" placeholder="0.00" class="rr-amt" value="${amt||''}" style="width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 9px;font-family:inherit;font-size:12.4px;outline:none">
       </div>
       <div class="fld">
-        <label>还款方式</label>
-        <select class="rr-method" style="width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 9px;font-family:inherit;font-size:12.4px;outline:none">
-          <option>微信</option><option>支付宝</option><option>现金</option><option>工商银行</option><option>邮储银行</option><option>建设银行</option><option>农业银行</option><option>中国银行</option><option>招商银行</option><option>其他银行卡</option>
-        </select>
+        <label>还款方式 <button class="cfg-btn" onclick="openAcctMgr()">管理</button></label>
+        <select class="rr-method" style="width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 9px;font-family:inherit;font-size:12.4px;outline:none">${payOptions(method||'')}</select>
       </div>
       <div style="display:flex;align-items:flex-end">
         <button class="mini danger" style="width:100%;padding:8px 0" onclick="this.closest('[data-row]').remove()">删除这一笔</button>
@@ -2094,13 +2720,26 @@ function renderSummary(){
 function setGiftFilter(f){
   giftFilter=f;
   document.querySelectorAll('[data-gift]').forEach(el=>el.classList.toggle('on',el.dataset.gift===f));
+  const body=document.getElementById('giftFormBody');
+  if(body) body.style.display=(f==='receive'||f==='send')?'':'none';
+  if(f==='receive'||f==='send'){
+    giftDir=f;
+    document.querySelectorAll('#page-gift .ldir').forEach(b=>b.classList.toggle('on',b.getAttribute('data-gd')===giftDir));
+    const g=document.getElementById('gType');
+    if(g) g.innerHTML=giftTypeOptions(giftDir,null);
+    const gh=document.getElementById('gDirHint');
+    if(gh) gh.textContent=(f==='send')?'送礼':'收礼';
+    const sf=document.getElementById('gSettledFld');
+    if(sf) sf.style.display='';
+    syncGiftSettledUI(f);
+  }
   renderGifts();
 }
 function filteredGifts(){
   let list=state.gifts.slice();
   if(giftFilter==='receive') list=list.filter(x=>x.dir==='receive');
   else if(giftFilter==='send') list=list.filter(x=>x.dir==='send');
-  else if(giftFilter==='unsettled') list=list.filter(x=>x.settled===false);
+  else if(giftFilter==='unsettled') list=list.filter(x=>x.dir==='receive'&&x.settled===false);
   return list.sort((a,b)=>String(b.date+b.id).localeCompare(String(a.date+a.id)));
 }
 let ggCurrentKey=null;
@@ -2123,20 +2762,24 @@ function renderGifts(){
       const rec=arr.filter(g=>g.dir==='receive').reduce((t,g)=>t+g.amount,0);
       const snd=arr.filter(g=>g.dir==='send').reduce((t,g)=>t+g.amount,0);
       const un=arr.filter(g=>g.settled===false).length;
+      const sumTxt=giftFilter==='receive'?`${arr.length} 笔 · 共收 ${fmt(rec)}`
+        :giftFilter==='send'?`${arr.length} 笔 · 共送 ${fmt(snd)}`
+        :giftFilter==='unsettled'?`${arr.length} 笔待回礼 · 共 ${fmt(rec)}`
+        :`${arr.length} 笔 · 收 ${fmt(rec)} · 送 ${fmt(snd)}${un?` · <b style="color:#b45309">${un} 笔未结清</b>`:''}`;
       const rows=arr.map(g=>`
       <div class="row">
         <div class="row-ic gf">${ev[1]}</div>
         <div class="row-b">
           <div class="row-t">${esc(g.person)}
-            <span class="pill ${g.dir==='receive'?'ok':'over'}">${g.dir==='receive'?'收礼':'送礼'}</span>
-            ${g.settled===false?'<span class="pill no">待回礼</span>':''}
+            ${giftFilter==='all'?`<span class="pill ${g.dir==='receive'?'ok':'over'}">${g.dir==='receive'?'收礼':'送礼'}</span>`:''}
+            ${g.settled===false?`<span class="pill no">${g.dir==='send'?'未收回':'待回礼'}</span>`:''}
           </div>
-          <div class="row-m"><span>${g.date}</span>${g.pay?'<span>💳 '+esc(g.pay)+'</span>':''}${g.gift?'<span>🎁 '+esc(g.gift)+'</span>':''}${g.note?'<span>'+esc(g.note)+'</span>':''}</div>
+          <div class="row-m"><span>${g.date}</span>${g.pay?'<span>💳 '+esc(g.pay)+'</span>':''}${g.gift?'<span>🎁 '+esc(g.gift)+'</span>':''}${g.note?'<span>'+esc(g.note)+'</span>':''}${(g.proof&&g.proof.length)?'<span style="display:inline-flex;gap:3px;vertical-align:middle">'+(g.proof.map(function(p,pi){return '<img src="'+p+'" onclick="viewProofByGift('+g.id+','+pi+')" title="查看凭证" style="width:30px;height:30px;object-fit:cover;border-radius:5px;border:1px solid #e2e9f2;cursor:zoom-in;vertical-align:middle">';}).join(''))+'</span>':''}</div>
         </div>
         <div class="row-amt ${g.dir==='receive'?'pos':'neg'}">${g.dir==='receive'?'+':'−'}${fmt(g.amount)}</div>
         <div class="row-ops">
           <button class="mini" onclick="editGift(${g.id})">编辑</button>
-          <button class="mini" onclick="toggleGiftSettled(${g.id})">${g.settled===false?'标记已还':'设为待回'}</button>
+          <button class="mini" onclick="toggleGiftSettled(${g.id})">${g.dir==='send'?(g.settled===false?'标记已收回':'设为未收回'):(g.settled===false?'标记已还':'设为待回')}</button>
           <button class="mini danger" onclick="delGift(${g.id})">删除</button>
         </div>
       </div>`).join('');
@@ -2145,7 +2788,7 @@ function renderGifts(){
         <div style="display:flex;align-items:center;gap:7px;padding:9px 11px;background:#fdf6fa;border:1px solid #f7e2ee;border-radius:10px;flex-wrap:wrap;cursor:pointer;user-select:none;transition:.15s" onclick="openGiftGroup('${k}')" onmouseover="this.style.background='#fbe9f3'" onmouseout="this.style.background='#fdf6fa'">
           <span style="font-size:14.5px">${ev[1]}</span>
           <span style="font-size:13px;font-weight:750;color:#16202e">${ev[0]}组</span>
-          <span style="font-size:10.6px;color:#64748b;margin-left:auto;text-align:right">${arr.length} 笔 · 收 ${fmt(rec)} · 送 ${fmt(snd)}${un?` · <b style="color:#b45309">${un} 笔待回礼</b>`:''}</span>
+          <span style="font-size:10.6px;color:#64748b;margin-left:auto;text-align:right">${sumTxt}</span>
           <span style="font-size:11px;color:#c084a8;font-weight:650">查看 ›</span>
         </div>
       </div>`;
@@ -2159,10 +2802,14 @@ function openGiftGroup(k){
   ggCurrentKey=k;
   let old=document.getElementById('ggMask'); if(old) old.remove();
   const ev=evInfo('gift',k);
-  const arr=state.gifts.filter(g=>(g.ev||'other')===k);
+  const arr=filteredGifts().filter(g=>(g.ev||'other')===k);
   const rec=arr.filter(g=>g.dir==='receive').reduce((t,g)=>t+g.amount,0);
   const snd=arr.filter(g=>g.dir==='send').reduce((t,g)=>t+g.amount,0);
   const un=arr.filter(g=>g.settled===false).length;
+  const sumHtml=giftFilter==='receive'?`${arr.length} 笔 · 共收 <b style="color:#0ea472">${fmt(rec)}</b>`
+    :giftFilter==='send'?`${arr.length} 笔 · 共送 <b style="color:#ef4444">${fmt(snd)}</b>`
+    :giftFilter==='unsettled'?`${arr.length} 笔待回礼 · 共 <b style="color:#b45309">${fmt(rec)}</b>`
+    :`${arr.length} 笔 · 收 <b style="color:#0ea472">${fmt(rec)}</b> · 送 <b style="color:#ef4444">${fmt(snd)}</b> · 净 <b style="color:#16202e">${fmt(rec-snd)}</b>${un?` · <b style="color:#b45309">${un} 笔未结清</b>`:''}`;
   const mask=document.createElement('div');
   mask.id='ggMask';
   mask.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,20,30,.46);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto';
@@ -2172,7 +2819,7 @@ function openGiftGroup(k){
         <div style="font-size:15.5px;font-weight:750;color:#16202e">${ev[1]} ${ev[0]}组</div>
         <button id="ggClose" style="width:28px;height:28px;border-radius:50%;border:none;background:#f1f5f9;color:#64748b;font-size:15px;cursor:pointer;display:grid;place-items:center">✕</button>
       </div>
-      <div style="font-size:11.4px;color:#64748b;line-height:1.7">${arr.length} 笔 · 收 <b style="color:#0ea472">${fmt(rec)}</b> · 送 <b style="color:#ef4444">${fmt(snd)}</b> · 净 <b style="color:#16202e">${fmt(rec-snd)}</b>${un?` · <b style="color:#b45309">${un} 笔待回礼</b>`:''}</div>
+      <div style="font-size:11.4px;color:#64748b;line-height:1.7">${sumHtml}</div>
     </div>
     <div id="ggList" style="flex:1;overflow-y:auto;padding:11px 17px 15px"></div>
   </div>`;
@@ -2185,8 +2832,7 @@ function renderGiftGroupList(k){
   const mask=document.getElementById('ggMask'); if(!mask)return;
   const listEl=document.getElementById('ggList'); if(!listEl)return;
   const ev=evInfo('gift',k);
-  const arr=state.gifts.filter(g=>(g.ev||'other')===k)
-    .sort((a,b)=>String(b.date+b.id).localeCompare(String(a.date+a.id)));
+  const arr=filteredGifts().filter(g=>(g.ev||'other')===k);
   if(!arr.length){listEl.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:24px 0">该组暂无记录</div>';return;}
   listEl.innerHTML=arr.map(g=>{
     const open=!!ggOpen[g.id];
@@ -2196,17 +2842,17 @@ function renderGiftGroupList(k){
         <span class="gg-arrow" style="font-size:9.5px;color:#c084a8;transition:.15s;display:inline-block;transform:rotate(${open?90:0}deg)">▶</span>
         <span style="font-size:13.5px">${ev[1]}</span>
         <span style="flex:1;font-size:13.2px;font-weight:650;color:#16202e;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.person)}</span>
-        ${g.settled===false?'<span style="font-size:9.8px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--warn-soft);color:#b45309">待回礼</span>':''}
-        <span style="font-size:9.8px;font-weight:700;padding:2px 7px;border-radius:5px;background:${g.dir==='receive'?'var(--income-soft)':'var(--expense-soft)'};color:${g.dir==='receive'?'#0b8a5f':'#dc2626'}">${g.dir==='receive'?'收礼':'送礼'}</span>
+        ${g.settled===false?`<span style="font-size:9.8px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--warn-soft);color:#b45309">${g.dir==='send'?'未收回':'待回礼'}</span>`:''}
+        ${giftFilter==='all'?`<span style="font-size:9.8px;font-weight:700;padding:2px 7px;border-radius:5px;background:${g.dir==='receive'?'var(--income-soft)':'var(--expense-soft)'};color:${g.dir==='receive'?'#0b8a5f':'#dc2626'}">${g.dir==='receive'?'收礼':'送礼'}</span>`:''}
         <span style="font-size:13.5px;font-weight:750;color:${g.dir==='receive'?'#0ea472':'#ef4444'}">${g.dir==='receive'?'+':'−'}${fmt(g.amount)}</span>
       </div>
       <div data-gg-body style="display:${open?'block':'none'};border-top:1px dashed #eef3f8">
         <div style="font-size:11.6px;color:#64748b;line-height:1.9;padding:9px 12px 0">
-          📅 日期：${g.date}${g.gift?'<br>🎁 礼品：'+esc(g.gift):''}${g.note?'<br>📝 备注：'+esc(g.note):''}<br>${g.settled===false?'⏳ <b style="color:#b45309">待回礼</b>':'✅ 已回礼'}
+          📅 日期：${g.date}${g.gift?'<br>🎁 礼品：'+esc(g.gift):''}${g.note?'<br>📝 备注：'+esc(g.note):''}${g.dir==='receive'?`<br>${g.settled===false?'⏳ <b style="color:#b45309">待回礼</b>':'✅ 已回礼'}`:`<br>${g.settled===false?'⏳ <b style="color:#b45309">未收回</b>':'✅ 已收回'}`}
         </div>
         <div style="display:flex;gap:6px;margin-top:9px;padding:0 12px 11px;flex-wrap:wrap">
           <button class="mini" onclick="editGift(${g.id})">编辑</button>
-          <button class="mini" onclick="toggleGiftSettled(${g.id})">${g.settled===false?'标记已还':'设为待回'}</button>
+          <button class="mini" onclick="toggleGiftSettled(${g.id})">${g.dir==='send'?(g.settled===false?'标记已收回':'设为未收回'):(g.settled===false?'标记已还':'设为待回')}</button>
           <button class="mini danger" onclick="delGift(${g.id})">删除</button>
         </div>
       </div>
@@ -2226,24 +2872,24 @@ function refreshGiftGroupIfOpen(){
 }
 function addGift(){
   const sel=document.getElementById('gType');
-  const opt=sel.options[sel.selectedIndex]||sel.options[0];
-  const dir=opt.getAttribute('data-dir')||'receive';
-  const ev=opt.getAttribute('data-key')||'other';
+  const dir=giftDir;
+  const ev=sel.value||'other';
   const person=document.getElementById('gPerson').value.trim();
   const amt=parseFloat(document.getElementById('gAmt').value);
   const date=document.getElementById('gDate').value||ymd(TODAY);
-  const settled=document.getElementById('gSettled').value==='1';
+  const settled=(document.getElementById('gSettled').value==='1');
   const note=document.getElementById('gNote').value.trim();
   const gift=(document.getElementById('gGift')||{}).value?document.getElementById('gGift').value.trim():'';
   const payment=(document.getElementById('gPay')?document.getElementById('gPay').value:'')||'';
   if(!person){toast('请填写对方姓名');return;}
   if(!amt||amt<=0){toast('请输入有效金额');return;}
-  state.gifts.push({id:Date.now(),dir,ev,person,amount:amt,date,settled,note,gift,pay:payment});
+  state.gifts.push({id:Date.now(),dir,ev,person,amount:amt,date,settled,note,gift,pay:payment,proof:gProofImgs.slice()});
   acctApply(payment, dir==='receive'?amt:(-amt));
   save();
   document.getElementById('gPerson').value='';document.getElementById('gAmt').value='';
   document.getElementById('gNote').value='';
   if(document.getElementById('gGift')) document.getElementById('gGift').value='';
+  gProofImgs=[];renderGProofThumbs();
   renderGifts();renderGiftSummary();renderOverview();renderReview('gift');
   toast('已记录 '+(dir==='receive'?'收礼':'送礼')+' '+fmt(amt)+(payment?'（'+payment+'）':''));
 }
@@ -2254,8 +2900,9 @@ function editGift(id){
   const old=document.getElementById('editMask');
   if(old) old.remove();
 
-  const evOpts=typeOptions('gift',g.dir,g.ev);
+  const evOpts=giftTypeOptions(g.dir,g.ev||'other');
   const ePayOpts=payOptions(g.pay);
+  let eProof=(g.proof||[]).slice();
 
   const mask=document.createElement('div');
   mask.id='editMask';
@@ -2288,11 +2935,11 @@ function editGift(id){
              <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">对方姓名</div>
              <input id="ePerson" value="${esc(g.person||'')}" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d7e0ea;border-radius:9px;font-size:13px;color:#16202e">
            </div>
-           <div>
-             <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">是否待回礼</div>
+           <div id="eSettledFld">
+             <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">${g.dir==='send'?'是否已收回':'是否待回礼'}</div>
              <select id="eSettled" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d7e0ea;border-radius:9px;font-size:13px;color:#16202e;background:#fff">
-               <option value="1" ${g.settled!==false?'selected':''}>已回礼</option>
-               <option value="0" ${g.settled===false?'selected':''}>待回礼</option>
+               <option value="1" ${g.settled!==false?'selected':''}>${g.dir==='send'?'已收回':'已回礼'}</option>
+               <option value="0" ${g.settled===false?'selected':''}>${g.dir==='send'?'未收回':'待回礼'}</option>
              </select>
            </div>
            <div style="grid-column:1/-1">
@@ -2302,6 +2949,14 @@ function editGift(id){
            <div style="grid-column:1/-1">
              <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">备注</div>
              <input id="eNote" value="${esc(g.note||'')}" placeholder="例如：大学同学婚礼" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d7e0ea;border-radius:9px;font-size:13px;color:#16202e">
+           </div>
+           <div style="grid-column:1/-1">
+             <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">上传凭证 <span style="font-size:10.5px;color:#94a3b8;font-weight:400">（可多张，点击缩略图查看大图）</span></div>
+             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+               <button type="button" id="eProofAdd" style="padding:7px 12px;border:1px dashed #cfe0f0;background:#f7fbff;color:#0e9f6e;border-radius:9px;font-size:12px;font-weight:650;font-family:inherit;cursor:pointer">＋ 上传凭证</button>
+               <div id="eProofThumbs" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+             </div>
+             <input type="file" id="eProofFile" accept="image/*" multiple style="display:none">
            </div>
          </div>
        </div>
@@ -2315,6 +2970,24 @@ function editGift(id){
   mask.querySelector('#eCancel').onclick=close;
   mask.onclick=e=>{if(e.target===mask)close();};
 
+  const eProofBox=mask.querySelector('#eProofThumbs');
+  const renderEProof=()=>{
+    eProofBox.innerHTML=eProof.map((src,i)=>`
+      <span style="position:relative;display:inline-block">
+        <img src="${src}" data-pv="${i}" style="width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid #e2e9f2;cursor:zoom-in;display:block">
+        <button type="button" data-del="${i}" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:none;background:#ef4444;color:#fff;font-size:11px;line-height:1;cursor:pointer;padding:0">×</button>
+      </span>`).join('');
+    eProofBox.querySelectorAll('[data-pv]').forEach(el=>{el.onclick=()=>viewProof(eProof,Number(el.dataset.pv));});
+    eProofBox.querySelectorAll('[data-del]').forEach(el=>{el.onclick=()=>{eProof.splice(Number(el.dataset.del),1);renderEProof();};});
+  };
+  renderEProof();
+  const eProofFile=mask.querySelector('#eProofFile');
+  mask.querySelector('#eProofAdd').onclick=()=>eProofFile.click();
+  eProofFile.addEventListener('change',()=>{
+    [...eProofFile.files].forEach(file=>compressImage(file,d=>{eProof.push(d);renderEProof();}));
+    eProofFile.value='';
+  });
+
   mask.querySelector('#eSave').onclick=()=>{
     const nDate=mask.querySelector('#eDate').value;
     const nAmt=parseFloat(mask.querySelector('#eAmt').value);
@@ -2324,17 +2997,17 @@ function editGift(id){
     if(!nAmt||nAmt<=0){toast('请输入有效金额');return;}
     g.date=nDate;
     const etp=mask.querySelector('#eType');
-    const eopt=etp.options[etp.selectedIndex];
-    const nDir=eopt.getAttribute('data-dir')||'receive';
+    const nDir=g.dir;
     const nPay=(mask.querySelector('#ePay')?mask.querySelector('#ePay').value:'')||'';
     if(g.pay) acctApply(g.pay, g.dir==='receive'?(-g.amount):g.amount);
     g.dir=nDir;
-    g.ev=eopt.getAttribute('data-key')||'other';
+    g.ev=etp.value||'other';
     g.amount=nAmt;
     g.person=nPerson;
-    g.settled=mask.querySelector('#eSettled').value==='1';
+    g.settled=(mask.querySelector('#eSettled').value==='1');
     g.gift=mask.querySelector('#eGift').value.trim();
     g.note=mask.querySelector('#eNote').value.trim();
+    g.proof=eProof.slice();
     g.pay=nPay;
     acctApply(nPay, nDir==='receive'?nAmt:(-nAmt));
     save();
@@ -2352,7 +3025,7 @@ function delGift(id){
     lines:[
       ['日期', g.date],
       ['方向', g.dir==='receive'?'收礼':'送礼'],
-      ['事件', evInfo('gift',g.ev)[0]],
+      ['事件', evInfo('gift',g.ev,g.dir)[0]],
       ['对方', g.person],
       ['金额', '¥'+Number(g.amount).toFixed(2)],
       ['状态', g.settled?'已回礼':'待回礼'],
@@ -2377,7 +3050,7 @@ function renderGiftSummary(){
   const recSum=rec.reduce((s,x)=>s+x.amount,0);
   const sndSum=snd.reduce((s,x)=>s+x.amount,0);
   const net=recSum-sndSum;
-  const un=state.gifts.filter(x=>x.settled===false).length;
+  const un=state.gifts.filter(x=>x.dir==='receive'&&x.settled===false).length;
 
   document.getElementById('gReceive').textContent=fmt(recSum);
   document.getElementById('gSend').textContent=fmt(sndSum);
@@ -2394,7 +3067,7 @@ function renderGiftSummary(){
     if(!map[k]) map[k]={person:k,receive:0,send:0,cnt:0,un:0};
     if(g.dir==='receive') map[k].receive+=g.amount; else map[k].send+=g.amount;
     map[k].cnt++;
-    if(g.settled===false) map[k].un++;
+    if(g.dir==='receive'&&g.settled===false) map[k].un++;
   });
   const arr=Object.values(map).sort((a,b)=>(b.receive+b.send)-(a.receive+a.send)).slice(0,6);
   const colors=['#ec4899','#8b5cf6','#3b82f6','#0ea472','#f59e0b','#14b8a6'];
@@ -2463,7 +3136,7 @@ function weekStats(mod){
   const w=state.gifts.filter(g=>g.date>=start&&g.date<=end);
   const rec=w.filter(g=>g.dir==='receive').reduce((s,g)=>s+g.amount,0);
   const snd=w.filter(g=>g.dir==='send').reduce((s,g)=>s+g.amount,0);
-  const un=state.gifts.filter(g=>g.settled===false).length;
+  const un=state.gifts.filter(g=>g.dir==='receive'&&g.settled===false).length;
   return [
     {l:'本周收礼',v:fmt(rec),c:'pos'},
     {l:'本周送礼',v:fmt(snd),c:'neg'},
@@ -2548,7 +3221,7 @@ function sumStats(){
   const gw=state.gifts.filter(g=>g.date>=start&&g.date<=end);
   const grec=gw.filter(g=>g.dir==='receive').reduce((a,g)=>a+g.amount,0);
   const gsnd=gw.filter(g=>g.dir==='send').reduce((a,g)=>a+g.amount,0);
-  const gUn=state.gifts.filter(g=>g.settled===false);
+  const gUn=state.gifts.filter(g=>g.dir==='receive'&&g.settled===false);
 
   const cash=net+(grec-gsnd);
 
@@ -2736,7 +3409,7 @@ function renderOverview(){
   document.getElementById('mcLoanS').textContent=`${openLoan} 笔未结清 · 共 ${state.loans.length} 笔`;
   document.getElementById('mcLoanBar').style.width=Math.round((state.loans.length-openLoan)/totalLoan*100)+'%';
 
-  const unGift=state.gifts.filter(g=>g.settled===false).length;
+  const unGift=state.gifts.filter(g=>g.dir==='receive'&&g.settled===false).length;
   document.getElementById('mcGift').textContent=fmt(gNet);
   document.getElementById('mcGiftS').textContent=`${unGift} 笔待回礼 · 共 ${state.gifts.length} 笔`;
   document.getElementById('mcGiftBar').style.width=(state.gifts.length?Math.round((state.gifts.length-unGift)/state.gifts.length*100):0)+'%';
@@ -2829,7 +3502,7 @@ function moduleRows(mod){
   }
   const head=['日期','方向','事件','对方','金额(元)','状态','礼品','备注'];
   const rows=state.gifts.slice().sort((a,b)=>a.date.localeCompare(b.date))
-    .map(g=>[g.date,g.dir==='receive'?'收礼':'送礼',evInfo('gift',g.ev)[0],g.person,g.amount,g.settled===false?'待回礼':'已回礼',g.gift||'',g.note||'']);
+    .map(g=>[g.date,g.dir==='receive'?'收礼':'送礼',evInfo('gift',g.ev,g.dir)[0],g.person,g.amount,g.settled===false?'待回礼':'已回礼',g.gift||'',g.note||'']);
   return {head,rows,name:'人情礼金'};
 }
 function exportModule(mod){
@@ -3384,6 +4057,54 @@ function confirmDelete(opt){
   document.addEventListener('keydown',onKey);
 }
 
+/* ===== 统一回车确认 / ESC 关闭：覆盖所有确认弹窗 ===== */
+(function(){
+  const LAYERS=[
+    {id:'proofMask',btn:'pvClose'},
+    {id:'acctMask',btn:'acctMgrAdd'},
+    {id:'cfgMask',btn:'cfgAdd'},
+    {id:'delMask',btn:'delOk'},
+    {id:'editMask',btn:'eSave'},
+    {id:'efMask',btn:'efMaskS'},
+    {id:'elMask',btn:'elMaskS'},
+    {id:'pasteMask',btn:null},
+    {id:'ggMask',btn:'ggClose'}
+  ];
+  function topLayer(){
+    for(const ly of LAYERS){ if(document.getElementById(ly.id)) return ly; }
+    const rm=document.getElementById('mask');
+    if(rm&&rm.classList.contains('on')) return {id:'mask',btn:'rpOk'};
+    return null;
+  }
+  document.addEventListener('keydown',function(e){
+    const ly=topLayer();
+    if(e.key==='Escape'){
+      if(!ly) return;
+      e.preventDefault();
+      if(ly.id==='mask'){ closeModal(); }
+      else{ const m=document.getElementById(ly.id); if(m) m.remove(); }
+      return;
+    }
+    if(e.key!=='Enter') return;
+    if(e.target&&e.target.tagName==='BUTTON') return;
+    if(e.target&&e.target.tagName==='TEXTAREA') return;
+    if(ly){
+      if(!ly.btn) return;
+      const b=document.getElementById(ly.btn);
+      if(b){ e.preventDefault(); b.click(); }
+      return;
+    }
+    // 登录 / 首次设置 / 修改密码：回车即确认
+    const pg=document.getElementById('page-main');
+    if(pg&&pg.classList.contains('on')){
+      const vis=p=>{const el=document.getElementById(p);return el&&el.style.display!=='none';};
+      if(vis('authLogin')){ e.preventDefault(); doLogin(); }
+      else if(vis('authSetup')){ e.preventDefault(); doSetup(); }
+      else if(vis('authReset')){ e.preventDefault(); doReset(); }
+    }
+  });
+})();
+
 // 粘贴导入（手机端文件选择失败时的兜底）
 function openPasteImport(mod){
   const old=document.getElementById('pasteMask');
@@ -3783,9 +4504,148 @@ function wxConfirm(msg,cb){
 
 /* ================= 初始化 ================= */
 renderAll();
+initAuth();
 const __gp=new URLSearchParams(location.search).get('go');
 if(__gp==='home') switchPage('home');
 setTimeout(()=>{if(currentPage==='overview')drawChart();},80);
+
+/* ================= 多端同步（阿木统一同步服务 · ledger） ================= */
+(function(){
+  const APP='ledger';
+  const LS_CFG='amu_sync_'+APP;
+  const LS_TS='amu_lastts_'+APP;
+  let cfg={base:'',key:''};
+  if(!cfg.base&&!/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname))cfg.base='https://amu.tail35a0bc.ts.net';
+  try{const s=localStorage.getItem(LS_CFG);if(s)cfg=Object.assign(cfg,JSON.parse(s)||{});}catch(e){}
+  let on=false,busy=false,timer=null;
+  let rev=Number(localStorage.getItem(LS_TS)||0)||0;
+
+  function readAuth(){try{const r=localStorage.getItem(AUTH_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+  function snap(){return {finance:state,assets:acctList(),auth:readAuth()};}
+  function apply(d){
+    if(!d) return false;
+    let ch=false;
+    try{
+      if(d.finance){localStorage.setItem(KEY,JSON.stringify(d.finance));ch=true;}
+      if(d.assets){localStorage.setItem(ACCT_KEY,JSON.stringify(d.assets));ch=true;}
+      if(d.auth){localStorage.setItem(AUTH_KEY,JSON.stringify(d.auth));ch=true;}
+      if(ch){state=load();renderAll();if(typeof initAuth==='function')initAuth();}
+    }catch(e){}
+    return ch;
+  }
+  function base(){return (cfg.base||'').replace(/\/+$/,'');}
+  function api(p){return base()+'/api/app/'+APP+'/'+p;}
+  function hdr(x){const h=x||{};if(cfg.key)h['X-Sync-Key']=cfg.key;return h;}
+
+  window.__syncPush=function(){
+    if(!on||busy) return;
+    busy=true;
+    fetch(api('data'),{method:'POST',headers:hdr({'Content-Type':'application/json'}),body:JSON.stringify({data:snap()})})
+      .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ts){rev=j.ts;try{localStorage.setItem(LS_TS,rev);}catch(e){}}})
+      .catch(()=>{}).finally(()=>{busy=false;});
+  };
+
+  function pull(){
+    if(!on||busy) return;
+    fetch(api('data'),{headers:hdr(),cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+      if(!j||!j.ts||!j.data||j.ts<=rev) return;
+      const ae=document.activeElement;
+      if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+      if(document.querySelector('.mask.on')) return;
+      rev=j.ts;try{localStorage.setItem(LS_TS,rev);}catch(e){}
+      if(apply(j.data)) setSt('已同步最新数据');
+    }).catch(()=>{});
+  }
+
+  function connect(){
+    if(timer){clearInterval(timer);timer=null;}
+    on=false;setSt('连接中…');
+    fetch(api('data'),{headers:hdr(),cache:'no-store'}).then(r=>{
+      if(r.status===401) throw new Error('key');
+      if(!r.ok) throw new Error('http');
+      return r.json();
+    }).then(j=>{
+      on=true;
+      btn.className='';
+      setSt('已连接 · 数据实时同步');
+      if(j&&j.data&&j.ts&&j.ts>rev){
+        rev=j.ts;try{localStorage.setItem(LS_TS,rev);}catch(e){}
+        apply(j.data);
+      }else{
+        window.__syncPush();
+      }
+      timer=setInterval(pull,4000);
+      window.addEventListener('focus',pull);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
+    }).catch(e=>{
+      on=false;
+      btn.className='off';
+      setSt(e.message==='key'?'口令不正确':'未连接同步服务');
+    });
+  }
+
+  /* ---- 悬浮设置面板 ---- */
+  const css='<style>'
+    +'#amuSyncBtn{position:fixed;right:16px;bottom:16px;z-index:99998;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:#0e9f6e;color:#fff;font-size:20px;line-height:1;box-shadow:0 6px 20px rgba(14,159,110,.35);}'
+    +'#amuSyncBtn.off{background:#94a3b8;box-shadow:0 6px 20px rgba(148,163,184,.3);}'
+    +'#amuSyncPanel{position:fixed;right:16px;bottom:72px;z-index:99999;width:308px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(22,32,46,.18);padding:16px;display:none;font-family:inherit;}'
+    +'#amuSyncPanel.on{display:block;}'
+    +'#amuSyncPanel h4{font-size:14px;margin-bottom:10px;color:#16202e;}'
+    +'#amuSyncPanel label{display:block;font-size:12px;color:#5c6b7f;margin:8px 0 4px;}'
+    +'#amuSyncPanel input{width:100%;box-sizing:border-box;border:1px solid #e7edf3;border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit;color:#16202e;background:#f8fafc;}'
+    +'#amuSyncPanel .row{display:flex;gap:8px;margin-top:12px;}'
+    +'#amuSyncPanel button{flex:1;border:none;border-radius:9px;padding:9px 0;font-size:13px;font-weight:650;cursor:pointer;font-family:inherit;}'
+    +'#amuTest{background:#eef2f7;color:#5c6b7f;}'
+    +'#amuSave{background:#0e9f6e;color:#fff;}'
+    +'#amuSt{font-size:12px;color:#5c6b7f;margin-top:10px;min-height:16px;line-height:1.5;}'
+    +'</style>';
+
+  let btn,stEl;
+  function setSt(t){if(stEl)stEl.textContent=t;}
+
+  function buildUI(){
+    const d=document.createElement('div');
+    d.innerHTML=css
+      +'<button id="amuSyncBtn" title="数据同步设置">☁</button>'
+      +'<div id="amuSyncPanel">'
+      +'<h4>数据同步</h4>'
+      +'<label>服务器地址（留空＝本机/局域网）</label>'
+      +'<input id="amuBase" placeholder="https://xxx.ts.net" autocomplete="off">'
+      +'<label>同步口令</label>'
+      +'<input id="amuKey" placeholder="sanjin2026" autocomplete="off">'
+      +'<div class="row"><button id="amuTest">测试连接</button><button id="amuSave">保存并连接</button></div>'
+      +'<div id="amuSt"></div>'
+      +'</div>';
+    document.body.appendChild(d);
+    btn=document.getElementById('amuSyncBtn');
+    stEl=document.getElementById('amuSt');
+    const panel=document.getElementById('amuSyncPanel');
+    const iB=document.getElementById('amuBase');
+    const iK=document.getElementById('amuKey');
+    iB.value=cfg.base||'';iK.value=cfg.key||'';
+    btn.onclick=()=>{panel.classList.toggle('on');};
+    document.getElementById('amuTest').onclick=()=>{
+      const b=(iB.value||'').trim().replace(/\/+$/,''),k=(iK.value||'').trim();
+      setSt('测试中…');
+      fetch(b+'/api/app/'+APP+'/ping',{cache:'no-store'}).then(r=>{
+        if(!r.ok){setSt('服务可达但返回 HTTP '+r.status);return;}
+        return fetch(b+'/api/app/'+APP+'/data',{headers:k?{'X-Sync-Key':k}:{},cache:'no-store'}).then(r2=>{
+          setSt(r2.ok?'✅ 连接成功，点「保存并连接」':(r2.status===401?'❌ 地址通，但口令不对':'⚠️ 数据接口返回 '+r2.status));
+        });
+      }).catch(()=>{setSt(b?'❌ 连不上：确认地址可访问':'❌ 未填地址');});
+    };
+    document.getElementById('amuSave').onclick=()=>{
+      cfg.base=(iB.value||'').trim().replace(/\/+$/,'');
+      cfg.key=(iK.value||'').trim();
+      try{localStorage.setItem(LS_CFG,JSON.stringify(cfg));}catch(e){}
+      panel.classList.remove('on');
+      connect();
+    };
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{buildUI();connect();});
+  else {buildUI();connect();}
+})();
 </script>
 </body>
 </html>
