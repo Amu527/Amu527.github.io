@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>阿木同学财务明细</title>
 <style>
@@ -260,7 +261,7 @@
   .auth-links a:hover{text-decoration:underline}
   .auth-q{background:#f2f7f4;border:1px dashed #bfe6d8;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#3e5c52;line-height:1.55;margin-bottom:12px}
   .auth-q b{color:#0b2b22}
-  .main-foot{position:fixed;left:0;right:0;bottom:14px;z-index:2;text-align:center;font-size:11.5px;color:rgba(255,255,255,.62)}
+  .main-foot{position:fixed;left:0;right:0;bottom:14px;z-index:2;text-align:center;font-size:11.5px;color:rgba(255,255,255,.62);pointer-events:none}
   @media(max-width:540px){
     .auth-card{padding:28px 22px 22px}
     .auth-title{font-size:20px}
@@ -268,6 +269,26 @@
 
   .ldir{flex:1;padding:7px 10px;border-radius:9px;border:1px solid #e2e9f2;background:#fff;color:#5c6b7f;font-size:12.5px;font-weight:650;font-family:inherit;cursor:pointer;transition:.15s}
   .ldir.on{border-color:#a7e0cb;background:#effcf6;color:#0a7a56}
+
+  /* 首页标题栏 */
+  .home-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .ht-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .ht-logo{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,#0e9f6e,#0b8a5f);
+    color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(14,159,110,.28)}
+  .ht-title{font-size:17px;font-weight:750;color:#16202e;letter-spacing:.3px}
+  .ht-sub{font-size:11.8px;color:var(--ink3);margin-top:3px}
+  .ht-right{display:flex;align-items:center;gap:10px}
+  .ht-date{font-size:12.2px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .ht-btn{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:10px;font-family:inherit;
+    font-size:12.5px;font-weight:650;padding:8px 14px;cursor:pointer;transition:.15s}
+  .ht-btn:hover{color:var(--brand);border-color:#bfe6d8}
+  @media(max-width:540px){
+    .home-top{padding:12px 14px;border-radius:14px}
+    .ht-logo{width:38px;height:38px;font-size:16px}
+    .ht-title{font-size:15.5px}
+    .ht-date{display:none}
+  }
 
   /* 首页 · 中心辐射导航 */
   .home{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;margin-top:4px}
@@ -403,8 +424,20 @@
 
   <!-- ========== 首页 · 中心辐射导航 ========== -->
   <section class="page" id="page-home">
+    <div class="home-top">
+      <div class="ht-left">
+        <div class="ht-logo">财</div>
+        <div>
+          <div class="ht-title">阿木同学财务明细</div>
+          <div class="ht-sub">个人财务驾驶舱 · 四模块导航</div>
+        </div>
+      </div>
+      <div class="ht-right">
+        <span class="ht-date" id="homeDate"></span>
+        <button class="ht-btn" onclick="goMain()">🏠 返回主页</button>
+      </div>
+    </div>
     <div class="home">
-      <button class="home-back" onclick="goMain()">🏠 返回主页</button>
       <svg class="home-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <line x1="50" y1="50" x2="50" y2="10"/>
         <line x1="50" y1="50" x2="88" y2="22"/>
@@ -653,12 +686,12 @@
         <div class="ct"><span class="ic">⤓</span>导出数据</div>
       </div>
       <p style="font-size:11.8px;color:var(--ink2);line-height:1.65;margin-bottom:11px">
-        导出当前模块的全部明细为 CSV 文件，可直接用 Excel / WPS 打开。导入支持 <b>.xlsx / .xls / .csv</b>，表头自动识别；Excel 多工作表会按模块自动匹配。
+        支持导出 <b>CSV / Excel / JSON / TXT</b> 四种格式，Excel 可直接双击打开。导入支持 <b>.xlsx / .xls / .csv / .tsv / .txt / .json</b>，表头自动识别，Excel 多工作表会按模块自动匹配。
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-main" onclick="exportModule('flow')">导出 CSV</button>
+        <button class="btn btn-main" onclick="openExportMenu('flow')">导出数据</button>
         <button class="btn btn-ghost" onclick="copyModule('flow')">复制为文本</button>
-        <button class="btn btn-ghost" onclick="importModule('flow')">导入 Excel</button>
+        <button class="btn btn-ghost" onclick="importModule('flow')">导入文件</button>
         <button class="btn btn-ghost" onclick="openPasteImport('flow')">粘贴导入</button>
         <button class="btn btn-ghost" onclick="exportBackup('flow')">备份本模块</button>
         <button class="btn btn-ghost" onclick="importBackup('flow')">恢复本模块</button>
@@ -839,12 +872,12 @@
         <div class="ct"><span class="ic">⤓</span>导出数据</div>
       </div>
       <p style="font-size:11.8px;color:var(--ink2);line-height:1.65;margin-bottom:11px">
-        导出全部借款台账（含已还、剩余、逾期状态）为 CSV 文件。
+        导出全部借款台账（含已还、剩余、逾期状态），支持 <b>CSV / Excel / JSON / TXT</b> 四种格式。
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-main" onclick="exportModule('loan')">导出 CSV</button>
+        <button class="btn btn-main" onclick="openExportMenu('loan')">导出数据</button>
         <button class="btn btn-ghost" onclick="copyModule('loan')">复制为文本</button>
-        <button class="btn btn-ghost" onclick="importModule('loan')">导入 Excel</button>
+        <button class="btn btn-ghost" onclick="importModule('loan')">导入文件</button>
         <button class="btn btn-ghost" onclick="openPasteImport('loan')">粘贴导入</button>
         <button class="btn btn-ghost" onclick="exportBackup('loan')">备份本模块</button>
         <button class="btn btn-ghost" onclick="importBackup('loan')">恢复本模块</button>
@@ -1015,12 +1048,12 @@
         <div class="ct"><span class="ic">⤓</span>导出数据</div>
       </div>
       <p style="font-size:11.8px;color:var(--ink2);line-height:1.65;margin-bottom:11px">
-    导出全部礼金往来记录（含待回礼标记）为 CSV 文件。
+    导出全部礼金往来记录（含待回礼标记），支持 <b>CSV / Excel / JSON / TXT</b> 四种格式。
     </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-main" onclick="exportModule('gift')">导出 CSV</button>
+        <button class="btn btn-main" onclick="openExportMenu('gift')">导出数据</button>
         <button class="btn btn-ghost" onclick="copyModule('gift')">复制为文本</button>
-        <button class="btn btn-ghost" onclick="importModule('gift')">导入 Excel</button>
+        <button class="btn btn-ghost" onclick="importModule('gift')">导入文件</button>
         <button class="btn btn-ghost" onclick="openPasteImport('gift')">粘贴导入</button>
         <button class="btn btn-ghost" onclick="exportBackup('gift')">备份本模块</button>
         <button class="btn btn-ghost" onclick="importBackup('gift')">恢复本模块</button>
@@ -1056,7 +1089,7 @@
         <h3 id="browseTitle">全部记录</h3>
         <button class="browse-x" onclick="closeBrowse()">✕</button>
       </div>
-      <input class="browse-search" id="browseSearch" placeholder="搜索姓名、分类、备注…" oninput="renderBrowse()">
+      <input class="browse-search" id="browseSearch" placeholder="搜索姓名 / 分类名称…" oninput="renderBrowse()">
       <div class="browse-sub">
         <span id="browseCount">—</span>
         <span id="browseSum">—</span>
@@ -1211,6 +1244,7 @@ const DIR_ICON={flow:{expense:'💸',income:'💰'},gift:{receive:'🧧',send:'�
 function cfgList(mod,dir){
   if(!state.optCfg) state.optCfg={};
   if(!state.optCfg[mod]) state.optCfg[mod]=JSON.parse(JSON.stringify(CFG_DEFAULT[mod]));
+  if((mod==='flow'||mod==='loan'||mod==='gift')&&!dir) dir=(DIR_KEYS[mod]||[''])[0];
 
   if(mod==='flow'||mod==='loan'||mod==='gift'){
     if(Array.isArray(state.optCfg[mod])){
@@ -1219,7 +1253,8 @@ function cfgList(mod,dir){
       DIR_KEYS[mod].forEach(k=>{ state.optCfg[mod][k]=JSON.parse(JSON.stringify(old)); });
     }
     if(!Array.isArray(state.optCfg[mod][dir])){
-      state.optCfg[mod][dir]=JSON.parse(JSON.stringify(CFG_DEFAULT[mod][dir]));
+      const def=(CFG_DEFAULT[mod]&&CFG_DEFAULT[mod][dir])||[];
+      state.optCfg[mod][dir]=JSON.parse(JSON.stringify(def));
     }
     return state.optCfg[mod][dir];
   }
@@ -1249,13 +1284,22 @@ function evInfo(mod,key,dir){
     }
     return ['其他','📝'];
   }
-  const arr=cfgList(mod);
-  const f=arr.find(x=>x.k===key);
-  return f?[f.n,f.i||'📌']:['其他','📝'];
+  for(const d of DIR_KEYS[mod]||['']){
+    const f=cfgList(mod,d).find(x=>(x.k||x.n)===key);
+    if(f) return [f.n,f.i||'📌'];
+  }
+  return ['其他','📝'];
 }
 
 /* 兼容旧名 */
-function evList(mod){ return cfgList(mod); }
+function evList(mod){
+  if(mod!=='loan'&&mod!=='gift') return cfgList(mod);
+  const out=[];const seen={};
+  DIR_KEYS[mod].forEach(d=>{
+    cfgList(mod,d).forEach(e=>{ if(!seen[e.k]){seen[e.k]=1;out.push(e);} });
+  });
+  return out;
+}
 
 /* 生成下拉 option */
 function typeOptions(mod,selDir,selKey){
@@ -1316,7 +1360,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;',
 function toast(msg){
   const d=document.createElement('div');
   d.textContent=msg;
-  d.style.cssText='position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(12px);background:#16202e;color:#fff;font-size:12.3px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transition:.25s;z-index:99';
+  d.style.cssText='position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(12px);background:#16202e;color:#fff;font-size:12.3px;padding:10px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transition:.25s;z-index:99;pointer-events:none';
   document.body.appendChild(d);
   requestAnimationFrame(()=>{d.style.opacity='1';d.style.transform='translateX(-50%) translateY(0)';});
   setTimeout(()=>{d.style.opacity='0';d.style.transform='translateX(-50%) translateY(12px)';setTimeout(()=>d.remove(),300);},1800);
@@ -1334,6 +1378,10 @@ function switchPage(p){
   window.scrollTo({top:0,behavior:'smooth'});
   if(p==='overview') setTimeout(drawChart,60);
   if(p==='main') initAuth();
+  if(p==='home'){
+    const hd=document.getElementById('homeDate');
+    if(hd) hd.textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+  }
 }
 function goHome(){ switchPage('home'); }
 function goMain(){ switchPage('main'); }
@@ -1757,7 +1805,7 @@ function openBrowse(mod){
   const titles={flow:'收入支出 · 全部记录',loan:'借款还款 · 全部记录',gift:'人情礼金 · 全部记录'};
   document.getElementById('browseTitle').textContent=titles[browseMod]||'全部记录';
   const inp=document.getElementById('browseSearch');
-  inp.value='';inp.placeholder=browseMod==='flow'?'搜索分类、备注…':browseMod==='loan'?'搜索姓名、摘要…':'搜索姓名、礼品、备注…';
+  inp.value='';inp.placeholder=browseMod==='flow'?'搜索分类名称…':'搜索姓名…';
   document.getElementById('browseMask').classList.add('on');
   document.body.style.overflow='hidden';
   renderBrowse();
@@ -1794,7 +1842,7 @@ function renderBrowse(){
 
   if(browseMod==='flow'){
     let list=state.flows.slice().sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:0);
-    list=list.filter(f=>browseMatch(kw,[f.cat,f.note,f.kind==='income'?'收入':'支出',f.date,f.amount]));
+    list=list.filter(f=>browseMatch(kw,[f.cat]));
     let inc=0,exp=0;
     html=list.map(f=>{
       if(f.kind==='income')inc+=f.amount;else exp+=f.amount;
@@ -1819,7 +1867,7 @@ function renderBrowse(){
 
   else if(browseMod==='loan'){
     let list=state.loans.slice().sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:0);
-    list=list.filter(l=>browseMatch(kw,[l.person,l.note,l.dir==='lend'?'我借出':'我借入',l.date,l.amount]));
+    list=list.filter(l=>browseMatch(kw,[l.person]));
     let lend=0,borrow=0;
     html=list.map(l=>{
       const st=loanStatus(l),left=l.amount-l.paid;
@@ -1850,7 +1898,7 @@ function renderBrowse(){
 
   else{
     let list=state.gifts.slice().sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:0);
-    list=list.filter(g=>browseMatch(kw,[g.person,g.note,g.gift,evInfo('gift',g.ev,g.dir)[0],g.dir==='receive'?'收礼':'送礼',g.date,g.amount]));
+    list=list.filter(g=>browseMatch(kw,[g.person]));
     let rec=0,snd=0,un=0;
     html=list.map(g=>{
       const ev=evInfo('gift',g.ev,g.dir);
@@ -2123,7 +2171,8 @@ function editLoan(id){
       const amt=parseFloat(r.querySelector('.er-amt').value);
       if(!amt||amt<=0)return;
       nPaid+=amt;
-      nRepays.push({date:r.querySelector('.er-date').value||nDate,amount:Math.round(amt*100)/100,method:r.querySelector('.er-method').value||'其他'});
+      const pchk=r.querySelector('.er-print');
+      nRepays.push({date:r.querySelector('.er-date').value||nDate,amount:Math.round(amt*100)/100,method:r.querySelector('.er-method').value||'其他',print:!(pchk&&!pchk.checked)});
     });
     nPaid=Math.round(nPaid*100)/100;
     if(nPaid>nAmt){toast('中途还款总额 '+fmt(nPaid)+' 不能超过借款金额 '+fmt(nAmt));return false;}
@@ -2147,9 +2196,9 @@ function editLoan(id){
   });
   const rowsBox=editMask.querySelector('#elRepayRows');
   const initRows=(l.repays&&l.repays.length)?l.repays:[];
-  if(initRows.length) initRows.forEach(r=>addElRepayRow(rowsBox,r.date,r.amount,r.method));
-  else addElRepayRow(rowsBox,'','','微信');
-  editMask.querySelector('#elAddRepay').onclick=()=>addElRepayRow(rowsBox,'','','微信');
+  if(initRows.length) initRows.forEach(r=>addElRepayRow(rowsBox,r.date,r.amount,r.method,r.print!==false));
+  else addElRepayRow(rowsBox,'','','微信',true);
+  editMask.querySelector('#elAddRepay').onclick=()=>addElRepayRow(rowsBox,'','','微信',true);
 
   editMask.querySelector('#elCfgBtn').onclick=()=>{
     const sel=editMask.querySelector('#elType');
@@ -2195,7 +2244,8 @@ function editLoan(id){
     [...editMask.querySelectorAll('#elRepayRows [data-erow]')].forEach(r=>{
       const amt=parseFloat(r.querySelector('.er-amt').value);
       if(!amt||amt<=0)return;
-      nRepays.push({date:r.querySelector('.er-date').value||'',amount:Math.round(amt*100)/100,method:r.querySelector('.er-method').value||'其他'});
+      const pchk=r.querySelector('.er-print');
+      nRepays.push({date:r.querySelector('.er-date').value||'',amount:Math.round(amt*100)/100,method:r.querySelector('.er-method').value||'其他',print:!(pchk&&!pchk.checked)});
     });
     openLoanPrint({
       dir:l.dir,
@@ -2223,7 +2273,10 @@ function openLoanPrint(o){
   const rest=Math.max(0,Number(o.amount||0)-paid);
   const money=n=>Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
   const repays=o.repays||[];
-  const rowsHtml=repays.length?repays.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.date||'—')}</td><td>${esc(r.method||'—')}</td><td class="r">${money(r.amount)}</td></tr>`).join('')
+  const skippedCount=repays.filter(r=>r.print===false).length;
+  const rowsHtml=repays.length?repays.map((r,i)=>r.print===false
+      ?`<tr><td>${i+1}</td><td></td><td></td><td class="r"></td></tr>`
+      :`<tr><td>${i+1}</td><td>${esc(r.date||'—')}</td><td>${esc(r.method||'—')}</td><td class="r">${money(r.amount)}</td></tr>`).join('')
     :'<tr><td colspan="4" class="c muted">暂无中途还款</td></tr>';
   const proofHtml=(o.proof||[]).length?`<div class="pf-wrap">${o.proof.map((p,i)=>`<div class="pf"><img src="${p}"><div class="pfi">凭证 ${i+1}</div></div>`).join('')}</div>`:'<div class="muted">无</div>';
   const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
@@ -2277,7 +2330,7 @@ function openLoanPrint(o){
         ${row('未还余额', '¥ '+money(rest)+' 元')}
         ${row('摘要', esc(o.note||'—'))}
       </table>
-      <div class="sec-t">中途还款明细</div>
+      <div class="sec-t">中途还款明细${skippedCount?'<span style="font-size:10.5px;color:#94a3b8;font-weight:400">（仅打印勾选的记录，未勾选行留空占位）</span>':''}</div>
       <table class="list">
         <thead><tr><th style="width:44px">序号</th><th>还款时间</th><th>还款方式</th><th style="width:120px">金额（元）</th></tr></thead>
         <tbody>${rowsHtml}</tbody>
@@ -2293,11 +2346,16 @@ function openLoanPrint(o){
   </body></html>`);
   w.document.close();
 }
-function addElRepayRow(box,date,amt,method){
+function addElRepayRow(box,date,amt,method,printFlag){
   const d=document.createElement('div');
   d.setAttribute('data-erow','1');
   d.style.cssText='border:1px solid #e2e9f2;border-radius:10px;padding:8px 9px;margin-bottom:7px;background:#fbfdff';
   d.innerHTML=`
+    <label style="display:flex;align-items:center;gap:7px;margin-bottom:7px;cursor:pointer">
+      <input type="checkbox" class="er-print" ${printFlag===false?'':'checked'} style="width:15px;height:15px;accent-color:#2563eb;cursor:pointer">
+      <span style="font-size:11.4px;font-weight:650;color:#33465c">打印这一笔</span>
+      <span style="font-size:10.2px;color:#94a3b8;font-weight:400">不勾选则打印时该行留空，位置不变</span>
+    </label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
       <div>
         <div style="font-size:10.4px;color:#94a3b8;font-weight:600;margin-bottom:3px">中途还款时间</div>
@@ -3541,10 +3599,142 @@ function fallbackCopy(t){
   ta.remove();
 }
 
+/* ================= 多格式导出 ================= */
+function downloadBlob(content,filename,mime){
+  try{
+    const blob=new Blob([content],{type:mime||'application/octet-stream'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    return true;
+  }catch(e){ return false; }
+}
+function exportModuleCSV(mod){
+  const {head,rows,name}=moduleRows(mod);
+  const csv=[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const filename=`${name}_${ymd(TODAY)}.csv`;
+  if(!downloadBlob('\ufeff'+csv,filename,'text/csv;charset=utf-8')){
+    copyText(csv);toast('已复制到剪贴板（浏览器不支持直接下载）');return;
+  }
+  toast('已导出 '+filename);
+}
+function exportModuleXLS(mod){
+  const {head,rows,name}=moduleRows(mod);
+  const e=v=>String(v==null?'':v).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>');
+  const th=head.map(h=>`<th style="background:#0e9f6e;color:#fff;border:1px solid #999;padding:6px 10px;font-weight:700">${e(h)}</th>`).join('');
+  const tb=rows.map(r=>'<tr>'+r.map(c=>`<td style="border:1px solid #ccc;padding:5px 10px">${e(c)}</td>`).join('')+'</tr>').join('');
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1" style="border-collapse:collapse;font-family:'Microsoft YaHei',sans-serif;font-size:12pt"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></body></html>`;
+  const filename=`${name}_${ymd(TODAY)}.xls`;
+  if(!downloadBlob('\ufeff'+html,filename,'application/vnd.ms-excel;charset=utf-8')){
+    toast('导出失败，请改用 CSV');return;
+  }
+  toast('已导出 '+filename+'（Excel/WPS 可直接打开）');
+}
+function exportModuleJSON(mod){
+  const {head,rows,name}=moduleRows(mod);
+  const payload={
+    app:'阿木同学财务明细',module:mod,moduleName:name,
+    exportedAt:new Date().toISOString(),head,rows
+  };
+  const filename=`${name}_${ymd(TODAY)}.json`;
+  if(!downloadBlob(JSON.stringify(payload,null,2),filename,'application/json;charset=utf-8')){
+    toast('导出失败');return;
+  }
+  toast('已导出 '+filename);
+}
+function exportModuleTXT(mod){
+  const {head,rows,name}=moduleRows(mod);
+  const txt=[head,...rows].map(r=>r.map(v=>String(v==null?'':v).replace(/[\t\r\n]/g,' ')).join('\t')).join('\r\n');
+  const filename=`${name}_${ymd(TODAY)}.txt`;
+  if(!downloadBlob('\ufeff'+txt,filename,'text/plain;charset=utf-8')){
+    toast('导出失败');return;
+  }
+  toast('已导出 '+filename);
+}
+function exportModule(mod){ exportModuleCSV(mod); }
+
+function openExportMenu(mod){
+  const old=document.getElementById('expMask');
+  if(old) old.remove();
+  const name=mod==='flow'?'收入支出':(mod==='loan'?'借款还款':'人情礼金');
+  const btn=(fmt,label,desc)=>`<button data-fmt="${fmt}" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #dbe6ef;background:#fff;cursor:pointer;font-family:inherit">
+      <span style="font-size:13.5px;font-weight:700;color:#16202e">${label}</span>
+      <span style="font-size:11.5px;color:#8a98a8">${desc}</span>
+    </button>`;
+  const mask=document.createElement('div');
+  mask.id='expMask';
+  mask.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(10,20,30,.46);display:flex;align-items:center;justify-content:center;padding:16px;';
+  mask.innerHTML=`<div style="width:min(94vw,440px);background:#fff;border-radius:16px;box-shadow:0 16px 52px rgba(0,0,0,.3);overflow:hidden">
+      <div style="padding:16px 18px 10px">
+        <div style="font-size:15.5px;font-weight:700;color:#16202e;margin-bottom:5px">导出「${esc(name)}」</div>
+        <div style="font-size:12px;color:#8a98a8;line-height:1.6;margin-bottom:12px">选择导出格式，共 ${moduleRows(mod).rows.length} 条记录</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+          ${btn('csv','CSV 表格','通用格式，Excel/WPS 可开')}
+          ${btn('xls','Excel 表格','直接双击用 Excel 打开')}
+          ${btn('json','JSON 数据','含字段名，便于程序处理')}
+          ${btn('txt','TXT 文本','制表符分隔，便于复制')}
+        </div>
+      </div>
+      <div style="display:flex;gap:9px;padding:6px 18px 16px">
+        <button id="expCancel" style="flex:1;padding:11px;border-radius:10px;border:1px solid #d7e0ea;background:#fff;color:#5c6b7f;font-size:13.5px;font-weight:600;cursor:pointer">取消</button>
+      </div>
+    </div>`;
+  document.body.appendChild(mask);
+  const close=()=>mask.remove();
+  mask.querySelector('#expCancel').onclick=close;
+  mask.onclick=e=>{if(e.target===mask)close();};
+  mask.querySelectorAll('[data-fmt]').forEach(b=>{
+    b.onclick=()=>{
+      const f=b.getAttribute('data-fmt');
+      close();
+      if(f==='csv') exportModuleCSV(mod);
+      else if(f==='xls') exportModuleXLS(mod);
+      else if(f==='json') exportModuleJSON(mod);
+      else exportModuleTXT(mod);
+    };
+  });
+}
+
+// 自动识别分隔符（逗号 / 制表符 / 分号）
+function parseDelimited(text){
+  const t=String(text||'').replace(/^\ufeff/,'');
+  const first=t.split(/\r?\n/)[0]||'';
+  const nTab=(first.match(/\t/g)||[]).length;
+  const nComma=(first.match(/,/g)||[]).length;
+  const nSemi=(first.match(/;/g)||[]).length;
+  let d=',';
+  if(nTab>0&&nTab>=nComma&&nTab>=nSemi) d='\t';
+  else if(nComma===0&&nSemi>0) d=';';
+  return parseCSV(t,d);
+}
+// JSON 转二维数组（支持二维数组 / 对象数组 / 导出包）
+function rowsFromJSON(txt){
+  const o=JSON.parse(txt);
+  if(Array.isArray(o)){
+    if(!o.length) return null;
+    if(Array.isArray(o[0])) return o;
+    const head=Object.keys(o[0]);
+    return [head,...o.map(it=>head.map(k=>it[k]))];
+  }
+  if(o&&Array.isArray(o.rows)){
+    const head=(Array.isArray(o.head)&&o.head.length)?o.head:null;
+    return head?[head,...o.rows]:o.rows;
+  }
+  if(o&&Array.isArray(o.data)) return rowsFromJSON(JSON.stringify(o.data));
+  if(o&&o.data&&typeof o.data==='object'){
+    const k=Object.keys(o.data)[0];
+    if(k&&Array.isArray(o.data[k])) return rowsFromJSON(JSON.stringify(o.data[k]));
+  }
+  return null;
+}
+
 /* ================= 数据导入 ================= */
 // 标准 CSV 解析（支持引号、逗号、换行、转义双引号）
-function parseCSV(text){
+function parseCSV(text,delim){
   text=String(text||'').replace(/^\ufeff/,'');
+  const D=delim||',';
   const rows=[];let row=[],cell='',inQ=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
@@ -3555,7 +3745,7 @@ function parseCSV(text){
       }else cell+=c;
     }else{
       if(c==='"') inQ=true;
-      else if(c===','){row.push(cell);cell='';}
+      else if(c===D){row.push(cell);cell='';}
       else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';}
       else if(c==='\r'){/* skip */}
       else cell+=c;
@@ -3954,13 +4144,18 @@ function parseAmount(v){
 
 // 导入 Excel 到指定模块（追加模式，自动去重，含诊断）
 function importModule(mod){
-  const ACCEPT='.xlsx,.xls,.csv,.txt';
+  const ACCEPT='.xlsx,.xls,.csv,.tsv,.txt,.json';
   try{
   pickFile(ACCEPT,async (data,fname)=>{
     let rows=null,sheetInfo='';
     const isXlsx=/\.(xlsx|xls)$/i.test(fname||'');
+    const isJson=/\.json$/i.test(fname||'');
     try{
-      if(isXlsx){
+      if(isJson){
+        rows=rowsFromJSON(decodeText(data));
+        if(!rows||!rows.length) throw new Error('JSON 中没有可导入的记录');
+        sheetInfo='JSON';
+      }else if(isXlsx){
         const sheets=await readXlsxAll(data);
         if(!sheets.length) throw new Error('xlsx 中没有工作表');
         const KEY={flow:/收支|收入|支出|流水|账目|明细|income|expense/i,
@@ -3986,8 +4181,8 @@ function importModule(mod){
         sheetInfo=`工作表「${target.name}」`;
         if(sheets.length>1) sheetInfo+=`（共${sheets.length}张，已自动匹配）`;
       }else{
-        rows=parseCSV(decodeText(data));
-        sheetInfo='CSV';
+        rows=parseDelimited(decodeText(data));
+        sheetInfo=/\.tsv$/i.test(fname||'')?'TSV':'CSV/TXT';
       }
     }catch(e){
       toast('解析失败：'+(e.message||'未知错误'));
@@ -4151,17 +4346,16 @@ function openPasteImport(mod){
     const txt=mask.querySelector('#pasteArea').value.trim();
     if(!txt){toast('请先粘贴数据');return;}
     close();
-    // 制表符转逗号（从 Excel 直接复制是制表符分隔）
-    const normalized=txt.replace(/\t/g,',');
-    importText(normalized,'粘贴数据',mod);
+    // 自动识别分隔符：Excel 复制出来是制表符，手输多为逗号
+    importText(txt,'粘贴数据',mod);
   };
 }
 
-// 直接导入文本（CSV 格式），供粘贴使用
+// 直接导入文本（CSV / TSV 自动识别），供粘贴使用
 function importText(text,label,mod){
   globalThis.__pasteMod=mod;
   try{
-    doImportRows(parseCSV(text),label,mod);
+    doImportRows(parseDelimited(text),label,mod);
   }catch(e){
     showDiag('粘贴数据解析失败\n'+(e.message||e));
   }
@@ -4586,9 +4780,9 @@ setTimeout(()=>{if(currentPage==='overview')drawChart();},80);
 
   /* ---- 悬浮设置面板 ---- */
   const css='<style>'
-    +'#amuSyncBtn{position:fixed;right:16px;bottom:16px;z-index:99998;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:#0e9f6e;color:#fff;font-size:20px;line-height:1;box-shadow:0 6px 20px rgba(14,159,110,.35);}'
+    +'#amuSyncBtn{position:fixed;right:16px;bottom:16px;z-index:9000;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:#0e9f6e;color:#fff;font-size:20px;line-height:1;box-shadow:0 6px 20px rgba(14,159,110,.35);}'
     +'#amuSyncBtn.off{background:#94a3b8;box-shadow:0 6px 20px rgba(148,163,184,.3);}'
-    +'#amuSyncPanel{position:fixed;right:16px;bottom:72px;z-index:99999;width:308px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(22,32,46,.18);padding:16px;display:none;font-family:inherit;}'
+    +'#amuSyncPanel{position:fixed;right:16px;bottom:72px;z-index:9001;width:308px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(22,32,46,.18);padding:16px;display:none;font-family:inherit;}'
     +'#amuSyncPanel.on{display:block;}'
     +'#amuSyncPanel h4{font-size:14px;margin-bottom:10px;color:#16202e;}'
     +'#amuSyncPanel label{display:block;font-size:12px;color:#5c6b7f;margin:8px 0 4px;}'
