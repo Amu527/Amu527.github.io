@@ -3,47 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>叁金 · 人情礼金</title>
+<title>阿木工作台</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
     background:linear-gradient(160deg,#12a877,#0b8a5f);color:#fff;padding:20px}
   h1{font-size:20px;margin:0 0 6px;letter-spacing:.5px}
-  p.sub{font-size:13px;opacity:.85;margin:0 0 24px}
-  .card{width:100%;max-width:340px;background:#fff;color:#16202e;border-radius:16px;padding:16px 18px;
-    display:flex;align-items:center;gap:12px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);
-    border:none;font-family:inherit;text-align:left;cursor:pointer}
+  p.sub{font-size:13px;opacity:.85;margin:0 0 22px}
+  .card{width:100%;max-width:340px;background:#fff;color:#16202e;border-radius:16px;padding:15px 18px;
+    display:flex;align-items:center;gap:12px;margin-bottom:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+    border:none;font-family:inherit;text-align:left;cursor:pointer;text-decoration:none}
   .card:active{transform:scale(.98)}
-  .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    font-size:22px;background:#e8f7f0;flex:none}
-  .ic.b{background:#eef4ff}
+  .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:21px;background:#e8f7f0;flex:none}
+  .ic.b{background:#eef4ff}.ic.c{background:#f0fdf4}.ic.d{background:#fff7ed}
   .name{font-size:15.5px;font-weight:800}
   .desc{font-size:12px;color:#7b8a9c;margin-top:2px;display:block}
 </style>
 </head>
 <body>
-<h1>叁金 · 人情礼金</h1>
+<h1>阿木工作台</h1>
 <p class="sub">点一下，直接打开</p>
-<button class="card" onclick="go('sanjin')">
+<a class="card" href="https://amu527.github.io/finance/">
   <span class="ic">🧮</span>
   <span><span class="name">叁金 · 记账台</span><span class="desc">记账 / 收支 / 库存</span></span>
-</button>
-<button class="card" onclick="go('amu')">
+</a>
+<a class="card" href="https://amu527.github.io/">
   <span class="ic b">💰</span>
   <span><span class="name">人情礼金</span><span class="desc">阿木同学财务明细</span></span>
-</button>
+</a>
+<a class="card" href="https://amu527.github.io/travel/">
+  <span class="ic c">🧭</span>
+  <span><span class="name">旅游地图</span><span class="desc">旅游美食打卡地图</span></span>
+</a>
+<a class="card" href="https://amu527.github.io/cotton/">
+  <span class="ic d">🌱</span>
+  <span><span class="name">棉花记账</span><span class="desc">棉花种植管理与收支统计</span></span>
+</a>
 <script>
-var SANJIN='https://amu527.github.io/finance/', AMU='https://amu527.github.io/';
-function go(t){
-  var u = (t==='amu'?AMU:SANJIN);
-  location.href = u + (u.indexOf('?')>=0?'&':'?') + 'v=' + Date.now();
-}
-(function(){
-  var q = new URLSearchParams(location.search);
-  var t = q.get('tab');
-  if(t==='sanjin'||t==='amu'){ go(t); }
-})();
+document.querySelectorAll('.card').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var u=a.getAttribute('href');
+    location.href = u + (u.indexOf('?')>=0?'&':'?') + 'v=' + Date.now();
+  });
+});
 </script>
 </body>
 </html>
