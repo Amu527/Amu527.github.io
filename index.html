@@ -6400,7 +6400,7 @@ setTimeout(()=>{if(currentPage==='overview')drawChart();},80);
   }
   function base(){return (cfg.base||'').replace(/\/+$/,'');}
   function api(p){if(base().indexOf('textdb.dev')>=0)return base();return base()+'/api/app/'+APP+'/'+p;}
-  function hdr(x){const h=x||{};if(cfg.key)h['X-Sync-Key']=cfg.key;return h;}
+  function hdr(x){const h=x||{};if(cfg.key&&base().indexOf('textdb.dev')<0)h['X-Sync-Key']=cfg.key;return h;}
 
   window.__syncPush=function(){
     if(!on||busy) return;
@@ -6495,6 +6495,7 @@ setTimeout(()=>{if(currentPage==='overview')drawChart();},80);
     document.getElementById('amuTest').onclick=()=>{
       const b=(iB.value||'').trim().replace(/\/+$/,''),k=(iK.value||'').trim();
       setSt('测试中…');
+      if(b.indexOf('textdb.dev')>=0){fetch(b,{cache:'no-store'}).then(r=>setSt(r.ok?'✅ 云端地址可用，点「保存并连接」':'⚠️ 云端地址返回 HTTP '+r.status)).catch(()=>setSt('❌ 连不上云端地址'));return;}
       fetch(b+'/api/app/'+APP+'/ping',{cache:'no-store'}).then(r=>{
         if(!r.ok){setSt('服务可达但返回 HTTP '+r.status);return;}
         return fetch(b+'/api/app/'+APP+'/data',{headers:k?{'X-Sync-Key':k}:{},cache:'no-store'}).then(r2=>{
