@@ -1,1 +1,80 @@
-ok
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>叁金 · 人情礼金</title>
+<style>
+  html,body{height:100%;margin:0;overflow:hidden}
+  *{box-sizing:border-box}
+  #bar{
+    height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;flex:none;
+    background:linear-gradient(135deg,#10a371,#0b8a5f);color:#fff;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    box-shadow:0 2px 10px rgba(14,159,110,.25);position:relative;z-index:10;
+  }
+  #bar .brand{font-size:14.5px;font-weight:800;letter-spacing:.5px;margin-right:6px;white-space:nowrap}
+  #bar .tab{
+    border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:700;border-radius:99px;
+    padding:7px 14px;cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  #bar .tab:hover{background:rgba(255,255,255,.26)}
+  #bar .tab.on{background:#fff;color:#0b8a5f;border-color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+  #bar .sp{flex:1}
+  #bar .hint{font-size:11px;color:rgba(255,255,255,.8);white-space:nowrap}
+  #frameWrap{position:relative;width:100%;height:calc(100% - 46px);background:#f4f7f9}
+  iframe{width:100%;height:100%;border:0;display:block}
+  @media(max-width:560px){
+    #bar{height:42px;padding:0 8px;gap:6px}
+    #bar .brand{font-size:13px;margin-right:2px}
+    #bar .tab{font-size:11.5px;padding:6px 10px}
+    #bar .hint{display:none}
+    #frameWrap{height:calc(100% - 42px)}
+  }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span class="brand">叁金 · 人情礼金</span>
+  <button class="tab" id="tabS" onclick="switchTab('sanjin')">🧮 叁金记账台</button>
+  <button class="tab" id="tabA" onclick="switchTab('amu')">💰 人情礼金</button>
+  <span class="sp"></span>
+  <span class="hint">同一站点 · 两个功能</span>
+</div>
+<div id="frameWrap">
+  <iframe id="fr" src="https://amu527.github.io/finance/" title="叁金 · 人情礼金"></iframe>
+</div>
+<script>
+  var current = 'sanjin';
+  function switchTab(t){
+    if(t === current){ return; }
+    current = t;
+    var fr = document.getElementById('fr');
+    fr.src = (t === 'amu') ? 'https://amu527.github.io/' : 'https://amu527.github.io/finance/';
+    document.getElementById('tabS').classList.toggle('on', t === 'sanjin');
+    document.getElementById('tabA').classList.toggle('on', t === 'amu');
+    try{
+      var u = new URL(location.href);
+      u.searchParams.set('tab', t);
+      history.replaceState(null, '', u.toString());
+    }catch(e){}
+  }
+  (function init(){
+    var t = 'sanjin';
+    try{
+      var q = new URLSearchParams(location.search);
+      if(q.get('tab') === 'amu'){ t = 'amu'; }
+    }catch(e){}
+    if(t === 'amu'){
+      current = 'amu';
+      document.getElementById('fr').src = 'https://amu527.github.io/';
+      document.getElementById('tabS').classList.remove('on');
+      document.getElementById('tabA').classList.add('on');
+    }else{
+      document.getElementById('tabS').classList.add('on');
+    }
+  })();
+</script>
+</body>
+</html>
