@@ -6379,9 +6379,9 @@ setTimeout(()=>{if(currentPage==='overview')drawChart();},80);
   const LS_CFG='amu_sync_'+APP;
   const LS_TS='amu_lastts_'+APP;
   let cfg={base:'',key:''};
-  if(!cfg.base)cfg.base='https://textdb.dev/api/data/amurq51skvc0mcc';
+  if(!cfg.base||cfg.base.indexOf('textdb.dev')<0)cfg.base='https://textdb.dev/api/data/amurq51skvc0mcc';
   try{const s=localStorage.getItem(LS_CFG);if(s)cfg=Object.assign(cfg,JSON.parse(s)||{});}catch(e){}
-  if(!cfg.base)cfg.base='https://textdb.dev/api/data/amurq51skvc0mcc';
+  if(!cfg.base||cfg.base.indexOf('textdb.dev')<0)cfg.base='https://textdb.dev/api/data/amurq51skvc0mcc';
   let on=false,busy=false,timer=null;
   let rev=Number(localStorage.getItem(LS_TS)||0)||0;
 
