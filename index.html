@@ -569,6 +569,13 @@
     .gbk-mask{padding:6px 4px 72px}
     .gbk-stage{width:100%;height:min(calc(100vh - 86px),860px);perspective:1600px}
     .gbk-gutter{width:20px}
+    /* 跨页非对称：整屏 = 右页(整页 N 列) + 左页 1 列，变量由 JS 按列数算出 */
+    .gbk-spread{transform:translateX(calc(-1 * var(--gbk-sh,81.818%)))}
+    .gbk-page{flex:0 0 var(--gbk-pw,90.909%);width:var(--gbk-pw,90.909%);max-width:var(--gbk-pw,90.909%)}
+    .gbk-gutter{left:var(--gbk-sp,9.0909%)}
+    .gbk-flip{width:var(--gbk-pw,90.909%)}
+    .gbk-flip.right{left:var(--gbk-sp,9.0909%)}
+    .gbk-flip.left{left:calc(-1 * var(--gbk-sh,81.818%))}
     .gbk-gutter::before{top:12px;bottom:12px}
     .gbk-vpage{padding:4px 2px}
     .gbk-vhead{left:8px;right:8px;top:8px;padding-bottom:5px}
@@ -577,8 +584,8 @@
     .gbk-vh-pg{font-size:calc(8.5px * var(--gbk-fs,1));letter-spacing:0;top:2px}
     .gbk-vgrid{top:30px;bottom:8px;left:7px;right:7px;
       box-shadow:0 0 0 2px #fffef9,0 0 0 3px rgba(201,162,39,.42),0 1px 4px rgba(90,60,25,.08)}
-    .gbk-page.left .gbk-vgrid{right:12px}
-    .gbk-page.right .gbk-vgrid{left:12px}
+    .gbk-page.left .gbk-vgrid{right:0}
+    .gbk-page.right .gbk-vgrid{left:0}
     .gbk-vseg{padding:2px 0}
     .gbk-vname>span{font-size:calc(13px * var(--gbk-fs,1));letter-spacing:1px}
     .gbk-vup,.gbk-vnum{font-size:calc(9.5px * var(--gbk-fs,1) * var(--gbk-af,1))}
@@ -4317,6 +4324,13 @@ function gbFitAmounts(){
   });
 }
 function gbRenderSpread(){
+  const n=GB_COLS||10;
+  const st=document.querySelector('.gbk-stage');
+  if(st){
+    st.style.setProperty('--gbk-pw',(n/(n+1)*100).toFixed(4)+'%');
+    st.style.setProperty('--gbk-sh',((n-1)/(n+1)*100).toFixed(4)+'%');
+    st.style.setProperty('--gbk-sp',(1/(n+1)*100).toFixed(4)+'%');
+  }
   const li=gbSpread*2, ri=li+1;
   const L=document.getElementById('gbkLeft'), R=document.getElementById('gbkRight');
   if(L) L.innerHTML=gbPageHTML(li);
@@ -4514,7 +4528,7 @@ function gbkApplySettings(){
   document.documentElement.style.setProperty('--gbk-fs', fsMap[gbkSet.fontSize]||1);
   const amtMap={s:0.9,m:1,l:1.15,xl:1.3};
   document.documentElement.style.setProperty('--gbk-af', amtMap[gbkSet.amtSize]||1);
-  GB_COLS = gbkIsMobile() ? Math.min(gbkSet.cols||10, window.innerWidth<=360?4:5) : (gbkSet.cols||10);
+  GB_COLS = gbkSet.cols||10;
   GB_PER_PAGE=GB_COLS;
   const fmap={default:'"Songti SC","STSong",serif',ttxm:'"GBK-TTXM","Songti SC",serif',lingdong:'"GBK-LD","Songti SC",serif'};
   let fam=fmap[gbkSet.font]||fmap.default;
