@@ -106,6 +106,9 @@
   .seg.on.exp{color:var(--expense)}
   .seg.on.inc{color:var(--income)}
   .seg.on.pk{color:var(--pink)}
+  .seg.on.mside{color:#2563eb}
+  .seg.on.fside{color:#db2777}
+  .gbk-ctrl #gbkSideBtn{background:rgba(226,183,90,.2);color:#f3d489;border:1px solid rgba(226,183,90,.42);padding:7px 13px}
 
   /* 表单 */
   .form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -851,7 +854,10 @@
         <section class="card">
           <div class="ch">
             <div class="ct"><span class="ic p">∑</span>尾货款摘要</div>
-            <span class="tag" id="tailSumTag">—</span>
+            <div style="display:flex;align-items:center;gap:7px">
+              <span class="tag" id="tailSumTag">—</span>
+              <button class="browse-btn" onclick="openExportMenu('tail')">导出</button>
+            </div>
           </div>
           <div class="sum-grid">
             <div class="sbox">
@@ -1123,10 +1129,12 @@
         <div class="ct"><span class="ic">⤓</span>导出数据</div>
       </div>
       <p style="font-size:11.8px;color:var(--ink2);line-height:1.65;margin-bottom:11px">
-        支持导出 <b>CSV / Excel / JSON / TXT</b> 四种格式，Excel 可直接双击打开。导入支持 <b>.xlsx / .xls / .csv / .tsv / .txt / .json</b>，表头自动识别，Excel 多工作表会按模块自动匹配。
+        支持导出 <b>CSV / Excel / JSON / TXT</b> 四种格式，Excel 可直接双击打开。导入支持 <b>.xlsx / .xls / .csv / .tsv / .txt / .json</b>，表头自动识别，Excel 多工作表会按模块自动匹配。<br>
+        四个模块（收支 / 礼金 / 借款 / 尾款）导出的<b>表头统一</b>为：类型、方向、分类/事件、对象、金额、已收/已付、结余、日期、到期日、账户、状态、备注、摘要、礼品；「导出全部」会把四个模块放在同一张表里，用「类型」列区分。
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-main" onclick="openExportMenu('flow')">导出数据</button>
+        <button class="btn btn-ghost" onclick="exportAllUnified()">导出全部（统一表头）</button>
         <button class="btn btn-ghost" onclick="copyModule('flow')">复制为文本</button>
         <button class="btn btn-ghost" onclick="importModule('flow')">导入文件</button>
         <button class="btn btn-ghost" onclick="openPasteImport('flow')">粘贴导入</button>
@@ -1335,6 +1343,10 @@
               <div class="gs-wrap"><input id="giftSearch" type="text" placeholder="🔍 搜索姓名（回车在礼簿定位）" autocomplete="off" oninput="setGiftSearch(this.value)" onkeydown="giftSearchKeyDown(event)" onblur="setTimeout(hideGiftSug,160)" style="width:180px;box-sizing:border-box;padding:7px 11px;border:1px solid #e6d5e0;border-radius:9px;font-size:12.5px;font-family:inherit;outline:none;background:#fff"><div class="gs-list" id="giftSug"></div></div>
             </div>
           </div>
+          <div class="segs" style="background:#f5f8fc;margin-bottom:8px">
+            <div class="seg on mside" data-gside="male" onclick="setGiftSide('male')">👨 男方礼金</div>
+            <div class="seg" data-gside="female" onclick="setGiftSide('female')">👩 女方礼金</div>
+          </div>
           <div class="segs">
             <div class="seg on" data-gift="all" onclick="setGiftFilter('all')">全部</div>
             <div class="seg" data-gift="receive" onclick="setGiftFilter('receive')">收礼</div>
@@ -1343,6 +1355,7 @@
             </div>
           <div id="giftFormWrap">
           <div id="giftFormBody" style="display:none">
+          <div style="font-size:11.5px;color:#8a98a8;margin:0 0 8px">当前归属：<b id="gSideHint" style="color:#db2777">男方</b> · 新记录只记入这一方，另一方看不到</div>
           <div class="form three">
             <div class="fld">
               <label>事件 <span id="gDirHint" style="font-size:10.5px;color:#0a7a56;font-weight:600">收礼</span> <button class="cfg-btn" onclick="openCfg('gift',giftDir)">管理</button></label>
@@ -1774,7 +1787,7 @@ function flowTypeOptions(dir,selKey){
 }
 
 let state = load();
-let flowFilter='all', loanFilter='all', giftFilter='all', repayTarget=null, currentPage='home', loanDir='lend', giftDir='receive', loanSub='lend';
+let flowFilter='all', loanFilter='all', giftFilter='all', repayTarget=null, currentPage='home', loanDir='lend', giftDir='receive', loanSub='lend', giftSide='male', gbSide='male';
 /* 一次性迁移：账户上已存的编号移入输入历史，不再保留在账户上 */
 (function(){
   const l=acctList(); let ch=false;
@@ -2467,7 +2480,7 @@ function renderBrowse(){
         <div class="row-b">
           <div class="row-t">${esc(g.person)}
             <span class="pill ${g.dir==='receive'?'ok':'over'}">${g.dir==='receive'?'收礼':'送礼'}</span>
-            <span style="font-size:10px;color:#94a3b8;font-weight:500">${ev[0]}</span>
+            <span style="font-size:10px;color:#94a3b8;font-weight:500">${ev[0]} · ${gSideName(gSide(g))}</span>
             ${g.settled===false?`<span class="pill no">${g.dir==='send'?'未收回':'待回礼'}</span>`:''}
           </div>
           <div class="row-m"><span>${g.date}</span>${g.pay?'<span>💳 '+esc(g.pay)+'</span>':''}${g.gift?'<span>🎁 '+esc(g.gift)+'</span>':''}${g.note?'<span>'+esc(g.note)+'</span>':''}</div>
@@ -3907,6 +3920,21 @@ function renderSummary(){
 }
 
 /* ================= 人情礼金 ================= */
+/* 男方 / 女方礼金：两本账互不相通 */
+function gSide(g){ return (g&&g.side==='female')?'female':'male'; }
+function gSideName(s){ return s==='female'?'女方':'男方'; }
+function setGiftSide(s){
+  giftSide=(s==='female')?'female':'male';
+  document.querySelectorAll('[data-gside]').forEach(el=>{
+    const on=el.dataset.gside===giftSide;
+    el.classList.toggle('on',on);
+    el.classList.toggle('mside',on&&giftSide==='male');
+    el.classList.toggle('fside',on&&giftSide==='female');
+  });
+  const sh=document.getElementById('gSideHint'); if(sh) sh.textContent=gSideName(giftSide);
+  renderGifts(); renderGiftSummary(); refreshBrowseIfOpen(); hideGiftSug();
+  const gi=document.getElementById('giftSearch'); if(gi&&gi.value) renderGiftSug(gi.value);
+}
 function setGiftFilter(f){
   giftFilter=f;
   document.querySelectorAll('[data-gift]').forEach(el=>el.classList.toggle('on',el.dataset.gift===f));
@@ -3929,7 +3957,7 @@ let giftSearchKey='';
 let gsSugIdx=-1, gsSugList=[];
 function gsAllNames(){
   const m={};
-  (state.gifts||[]).forEach(g=>{ const n=String(g.person||'').trim(); if(!n) return; m[n]=(m[n]||0)+1; });
+  (state.gifts||[]).forEach(g=>{ if(gSide(g)!==giftSide) return; const n=String(g.person||'').trim(); if(!n) return; m[n]=(m[n]||0)+1; });
   return Object.keys(m).map(n=>({n:n,c:m[n]}));
 }
 function renderGiftSug(q){
@@ -4000,6 +4028,7 @@ function setGiftSearch(v){
 }
 function filteredGifts(){
   let list=state.gifts.slice();
+  list=list.filter(x=>gSide(x)===giftSide);
   if(giftSearchKey) list=list.filter(x=>String(x.person||'').includes(giftSearchKey));
   if(giftFilter==='receive') list=list.filter(x=>x.dir==='receive');
   else if(giftFilter==='send') list=list.filter(x=>x.dir==='send');
@@ -4104,7 +4133,7 @@ function gbApplyGray(){
   if(st) st.classList.toggle('gray', gbEventGray(gbTypeInfo(gbType)));
 }
 function gbTypeInfo(k){ const l=gbEvents(); return l.find(t=>t.k===k)||l[0]; }
-function gbTypeCount(k){return (state.gifts||[]).filter(g=>g.ev===k).length;}
+function gbTypeCount(k){return (state.gifts||[]).filter(g=>g.ev===k&&gSide(g)===gbSide).length;}
 function gbPickDefaultType(){
   const l=gbEvents();
   let best=l[0].k,bn=-1,tot=0;
@@ -4112,7 +4141,7 @@ function gbPickDefaultType(){
   gbShowAll=(tot===0); gbType=best;
 }
 function gbBuildData(){
-  let list=(state.gifts||[]).slice();
+  let list=(state.gifts||[]).slice().filter(g=>gSide(g)===gbSide);
   if(!gbShowAll) list=list.filter(g=>g.ev===gbType);
   list=list.sort((a,b)=>String(a.date+a.id).localeCompare(String(b.date+b.id)));
   gbPages=[];
@@ -4129,13 +4158,15 @@ function gbCalcTotals(){
 function gbRenderCoverText(){
   const info=gbTypeInfo(gbType), t=gbCalcTotals();
   const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
-  set('gbkCvMain',info.main); set('gbkCvSub',info.sub); set('gbkCvSlogan',info.slogan);
-  set('gbkCvMeta','阿木同学 · '+new Date().getFullYear());
+  set('gbkCvMain',info.main); set('gbkCvSub',gSideName(gbSide)+' · '+info.sub); set('gbkCvSlogan',info.slogan);
+  set('gbkCvMeta','阿木同学 · '+new Date().getFullYear()+' · '+gSideName(gbSide)+'礼金');
   set('gbkCvBackS','共 '+t.total+' 笔 · 收 '+fmt(t.rec)+' · 送 '+fmt(t.snd));
 }
 function gbRenderTabs(){
   const box=document.getElementById('gbkTypes'); if(!box) return;
-  box.innerHTML=gbEvents().slice().sort((a,b)=>gbTypeCount(b.k)-gbTypeCount(a.k)).map(t=>{
+  const __evs=gbEvents().slice();
+  const __any=__evs.some(t=>gbTypeCount(t.k)>0);
+  box.innerHTML=__evs.filter(t=>!__any||gbTypeCount(t.k)>0||t.k===gbType).sort((a,b)=>gbTypeCount(b.k)-gbTypeCount(a.k)).map(t=>{
     const on=(!gbShowAll&&gbType===t.k);
     return `<div class="gbk-tab ${on?'on':''} ${gbEventGray(t)?'gray':''}" onclick="gbSetType('${t.k}')" title="${esc(t.name)}">
       <span class="nm">${esc(t.name)}</span><span class="cnt">${gbTypeCount(t.k)}</span>
@@ -4411,6 +4442,17 @@ function gbToggleSettled(id){
   setTimeout(()=>{ const el=document.querySelector('.gbk-vcol[data-gid="'+id+'"] .gbk-vbtn'); if(el){ el.classList.add('done'); } },30);
   toast(g.dir==='receive'?(g.settled?'已标记为已回礼':'已改为待回礼'):(g.settled?'已标记为已收回':'已改为未收回'));
 }
+function gbUpdateSideBtn(){
+  const b=document.getElementById('gbkSideBtn');
+  if(b) b.textContent=(gbSide==='female')?'👩 女方':'👨 男方';
+}
+function gbSetSide(s){
+  if(gbBusy) return;
+  gbSide=(s==='female')?'female':'male';
+  if(!gbTypeCount(gbType)) gbPickDefaultType();
+  gbBuildData(); gbRenderCoverText(); gbRenderTabs(); gbSpread=0; gbRenderSpread(); gbApplyGray(); gbUpdateSideBtn();
+  toast('已切换到 '+gSideName(gbSide)+' 礼簿');
+}
 function gbFlashCol(gid){
   document.querySelectorAll('.gbk-vcol.flash').forEach(el=>el.classList.remove('flash'));
   const el=document.querySelector('.gbk-vcol[data-gid="'+gid+'"]');
@@ -4420,8 +4462,8 @@ function gbFlashCol(gid){
 /* 按姓名搜索 → 直接打开礼簿并定位闪烁 */
 function gbOpenByName(q){
   q=String(q||'').trim(); if(!q) return false;
-  const hits=(state.gifts||[]).filter(g=>String(g.person||'').indexOf(q)>=0);
-  if(!hits.length){ toast('礼簿中没有找到「'+q+'」'); return false; }
+  const hits=(state.gifts||[]).filter(g=>gSide(g)===giftSide&&String(g.person||'').indexOf(q)>=0);
+  if(!hits.length){ toast(gSideName(giftSide)+'礼簿中没有找到「'+q+'」'); return false; }
   const hit=hits[0];
   const old=document.getElementById('gbkMask'); if(old) old.remove();
   gbPickDefaultType();
@@ -4449,6 +4491,7 @@ function giftSearchEnter(){
 function openGiftBook(){
   const old=document.getElementById('gbkMask'); if(old) old.remove();
   gbBusy=false;
+  gbSide=giftSide;
   gbPickDefaultType();
   gbBuildData();
   const info=gbTypeInfo(gbType), tt=gbCalcTotals();
@@ -4489,6 +4532,7 @@ function openGiftBook(){
     </div>
     <button class="gbk-close" id="gbkClose" title="关闭">✕</button>
     <div class="gbk-ctrl" id="gbkCtrl">
+      <button id="gbkSideBtn" title="切换男方 / 女方礼簿">男方</button>
       <button id="gbkPrev">‹ 上一页</button>
       <span class="gbk-ind" id="gbkInd">—</span>
       <button id="gbkNext">下一页 ›</button>
@@ -4499,13 +4543,16 @@ function openGiftBook(){
   document.getElementById('gbkClose').onclick=()=>mask.remove();
   mask.onclick=e=>{ if(e.target===mask) mask.remove(); };
   document.getElementById('gbkCover').onclick=gbOpenCover;
+  document.getElementById('gbkSideBtn').onclick=()=>gbSetSide(gbSide==='male'?'female':'male');
   document.getElementById('gbkPrev').onclick=()=>gbFlip('prev');
   document.getElementById('gbkNext').onclick=()=>gbFlip('next');
   document.getElementById('gbkLeft').onclick=()=>gbFlip('prev');
   document.getElementById('gbkRight').onclick=()=>gbFlip('next');
+  gbRenderCoverText();
   gbRenderTabs();
   gbRenderSpread();
   gbApplyGray();
+  gbUpdateSideBtn();
 }
 function gbkKey(e){
   if(!document.getElementById('gbkMask')){ document.removeEventListener('keydown',gbkKey); return; }
@@ -4696,7 +4743,7 @@ function addGift(){
   const payment=(document.getElementById('gPay')?document.getElementById('gPay').value:'')||'';
   if(!person){toast('请填写对方姓名');return;}
   if(!amt||amt<=0){toast('请输入有效金额');return;}
-  state.gifts.push({id:Date.now(),dir,ev,person,amount:amt,date,settled,note,gift,pay:payment,proof:gProofImgs.slice()});
+  state.gifts.push({id:Date.now(),dir,ev,person,amount:amt,date,settled,note,gift,pay:payment,proof:gProofImgs.slice(),side:giftSide});
   acctApply(payment, dir==='receive'?amt:(-amt));
   save();
   document.getElementById('gPerson').value='';document.getElementById('gAmt').value='';
@@ -4704,7 +4751,7 @@ function addGift(){
   if(document.getElementById('gGift')) document.getElementById('gGift').value='';
   gProofImgs=[];renderGProofThumbs();
   renderGifts();renderGiftSummary();renderOverview();renderReview('gift');
-  toast('已记录 '+(dir==='receive'?'收礼':'送礼')+' '+fmt(amt)+(payment?'（'+payment+'）':''));
+  toast('已记入'+gSideName(giftSide)+'礼金：'+(dir==='receive'?'收礼':'送礼')+' '+fmt(amt)+(payment?'（'+payment+'）':''));
 }
 // 编辑礼金记录
 function editGift(id){
@@ -4731,6 +4778,13 @@ function editGift(id){
            <div style="grid-column:1/-1">
              <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">方向 / 事件</div>
              <select id="eType" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d7e0ea;border-radius:9px;font-size:13px;color:#16202e;background:#fff">${evOpts}</select>
+           </div>
+           <div style="grid-column:1/-1">
+             <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">归属（男方 / 女方，两边礼金互不相通）</div>
+             <select id="eSide" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #d7e0ea;border-radius:9px;font-size:13px;color:#16202e;background:#fff">
+               <option value="male" ${gSide(g)==='male'?'selected':''}>男方礼金</option>
+               <option value="female" ${gSide(g)==='female'?'selected':''}>女方礼金</option>
+             </select>
            </div>
            <div style="grid-column:1/-1">
              <div style="font-size:11.5px;color:#8a98a8;margin-bottom:5px">支付方式 · 入账账户</div>
@@ -4815,6 +4869,7 @@ function editGift(id){
     if(g.pay) acctApply(g.pay, g.dir==='receive'?(-g.amount):g.amount);
     g.dir=nDir;
     g.ev=etp.value||'other';
+    g.side=mask.querySelector('#eSide').value;
     g.amount=nAmt;
     g.person=nPerson;
     g.settled=(mask.querySelector('#eSettled').value==='1');
@@ -4859,12 +4914,13 @@ function toggleGiftSettled(id){
   renderGifts();renderGiftSummary();renderOverview();renderReview('gift');refreshBrowseIfOpen();refreshGiftGroupIfOpen();
 }
 function renderGiftSummary(){
-  const rec=state.gifts.filter(x=>x.dir==='receive');
-  const snd=state.gifts.filter(x=>x.dir==='send');
+  const src=state.gifts.filter(x=>gSide(x)===giftSide);
+  const rec=src.filter(x=>x.dir==='receive');
+  const snd=src.filter(x=>x.dir==='send');
   const recSum=rec.reduce((s,x)=>s+x.amount,0);
   const sndSum=snd.reduce((s,x)=>s+x.amount,0);
   const net=recSum-sndSum;
-  const un=state.gifts.filter(x=>x.dir==='receive'&&x.settled===false).length;
+  const un=src.filter(x=>x.dir==='receive'&&x.settled===false).length;
 
   document.getElementById('gReceive').textContent=fmt(recSum);
   document.getElementById('gSend').textContent=fmt(sndSum);
@@ -4873,10 +4929,10 @@ function renderGiftSummary(){
   document.getElementById('gNet').textContent=fmt(net);
   document.getElementById('gNetH').textContent=net>0?'收多于送，人情有余':net<0?'送多于收，人情在外':'收送相抵，刚好平衡';
   document.getElementById('gUnsettled').textContent=un+' 笔';
-  document.getElementById('giftSumTag').textContent=`${state.gifts.length} 条记录`;
+  document.getElementById('giftSumTag').textContent=`${gSideName(giftSide)} · ${src.length} 条记录`;
 
   const map={};
-  state.gifts.forEach(g=>{
+  src.forEach(g=>{
     const k=g.person;
     if(!map[k]) map[k]={person:k,receive:0,send:0,cnt:0,un:0};
     if(g.dir==='receive') map[k].receive+=g.amount; else map[k].send+=g.amount;
@@ -5297,27 +5353,57 @@ function csvCell(v){
   const s=String(v==null?'':v);
   return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 }
+/* 统一表头：四个模块（收支/礼金/借款/尾款）共用同一套 14 列，导出导入都按它对齐 */
+const UNI_HEAD=['类型','方向','分类/事件','对象','金额','已收/已付','结余','日期','到期日','账户','状态','备注','摘要','礼品'];
+function uniRow(type,dir,cat,obj,amt,paid,left,date,due,acct,status,note,summary,gift){
+  return [type,dir,cat,obj,amt,paid,left,date,due,acct,status,note,summary,gift];
+}
+function flowUniRows(){
+  return state.flows.slice().sort((a,b)=>a.date.localeCompare(b.date))
+    .map(f=>uniRow('收支',f.kind==='income'?'收入':'支出',f.cat,'',f.amount,'','',f.date,'',f.pay||'','',f.note||'','',''));
+}
+function loanUniRows(){
+  return state.loans.slice().sort((a,b)=>a.date.localeCompare(b.date))
+    .map(l=>{
+      const left=Math.max(0,Math.round((Number(l.amount||0)-Number(l.paid||0))*100)/100);
+      const rd=(l.repays||[]).map(r=>`${r.date||'—'} ${r.amount}元(${r.method||'—'})`).join('；');
+      return uniRow('借款',l.dir==='lend'?'我借出':'我借入','',l.person,l.amount,l.paid,left,l.date,l.due||'',l.pay||'',loanStatus(l).txt,l.note||'',rd,'');
+    });
+}
+function giftUniRows(){
+  return state.gifts.slice().sort((a,b)=>a.date.localeCompare(b.date))
+    .map(g=>uniRow('礼金',g.dir==='receive'?'收礼':'送礼',evInfo('gift',g.ev,g.dir)[0],g.person,g.amount,'','',g.date,'',g.pay||'',
+      g.dir==='receive'?(g.settled===false?'待回礼':'已回礼'):(g.settled===false?'待收回':'已收回'),
+      g.note||'',gSideName(gSide(g)),g.gift||''));
+}
+function tailUniRows(){
+  return (state.tails||[]).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))
+    .map(t=>{
+      const unit=(t.type==='unit');
+      return uniRow('尾款',unit?'单位 · 付款':'客户 · 收款',t.goods||'',t.customer||'',t.total,t.paid||0,tailLeft(t),t.date||'',t.due||'',t.pay||'',tailStatus(t).txt,t.note||'',t.payer||'','');
+    });
+}
 function moduleRows(mod){
-  if(mod==='flow'){
-    const head=['日期','类型','分类','金额(元)','备注'];
-    const rows=state.flows.slice().sort((a,b)=>a.date.localeCompare(b.date))
-      .map(f=>[f.date,f.kind==='income'?'收入':'支出',f.cat,f.amount,f.note||'']);
-    return {head,rows,name:'收入支出'};
+  if(mod==='flow') return {head:UNI_HEAD,rows:flowUniRows(),name:'收入支出'};
+  if(mod==='loan') return {head:UNI_HEAD,rows:loanUniRows(),name:'借款还款'};
+  if(mod==='gift') return {head:UNI_HEAD,rows:giftUniRows(),name:'人情礼金'};
+  if(mod==='tail') return {head:UNI_HEAD,rows:tailUniRows(),name:'尾款货款'};
+  return {head:UNI_HEAD,rows:[],name:'数据'};
+}
+/* 导出全部模块（同一张表，用「类型」列区分） */
+function allUniRows(){
+  return [].concat(flowUniRows(),giftUniRows(),loanUniRows(),tailUniRows())
+    .sort((a,b)=>String(a[7]).localeCompare(String(b[7])));
+}
+function exportAllUnified(){
+  const rows=allUniRows();
+  if(!rows.length){ toast('暂无可导出的记录'); return; }
+  const csv=[UNI_HEAD,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const filename='阿木同学财务明细_全部_'+ymd(TODAY)+'.csv';
+  if(!downloadBlob('\ufeff'+csv,filename,'text/csv;charset=utf-8')){
+    copyText(csv);toast('已复制到剪贴板（浏览器不支持直接下载）');return;
   }
-  if(mod==='loan'){
-    const head=['借款日期','方向','对方','金额(元)','已还(元)','剩余(元)','约定还款日','状态','还款明细','摘要'];
-    const rows=state.loans.slice().sort((a,b)=>a.date.localeCompare(b.date))
-      .map(l=>{
-        const left=Math.max(0,l.amount-l.paid);
-        const rd=(l.repays||[]).map(r=>`${r.date||'—'} ${r.amount}元(${r.method||'—'})`).join('；');
-        return [l.date,l.dir==='lend'?'我借出':'我借入',l.person,l.amount,l.paid,left,l.due||'',loanStatus(l).txt,rd,l.note||''];
-      });
-    return {head,rows,name:'借款还款'};
-  }
-  const head=['日期','方向','事件','对方','金额(元)','状态','礼品','备注'];
-  const rows=state.gifts.slice().sort((a,b)=>a.date.localeCompare(b.date))
-    .map(g=>[g.date,g.dir==='receive'?'收礼':'送礼',evInfo('gift',g.ev,g.dir)[0],g.person,g.amount,g.settled===false?'待回礼':'已回礼',g.gift||'',g.note||'']);
-  return {head,rows,name:'人情礼金'};
+  toast('已导出全部 '+rows.length+' 条（统一表头）');
 }
 function exportModule(mod){
   const {head,rows,name}=moduleRows(mod);
@@ -5414,7 +5500,7 @@ function exportModule(mod){ exportModuleCSV(mod); }
 function openExportMenu(mod){
   const old=document.getElementById('expMask');
   if(old) old.remove();
-  const name=mod==='flow'?'收入支出':(mod==='loan'?'借款还款':'人情礼金');
+  const name=mod==='flow'?'收入支出':(mod==='loan'?'借款还款':(mod==='tail'?'尾款货款':'人情礼金'));
   const btn=(fmt,label,desc)=>`<button data-fmt="${fmt}" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #dbe6ef;background:#fff;cursor:pointer;font-family:inherit">
       <span style="font-size:13.5px;font-weight:700;color:#16202e">${label}</span>
       <span style="font-size:11.5px;color:#8a98a8">${desc}</span>
@@ -6135,23 +6221,39 @@ function doImportRows(rows,label,mod,sheetInfo){
     if(/金额|amount/i.test(j)&&i===0){headIdx=0;break;}
   }
   const head=rows[headIdx].map(h=>String(h==null?'':h).trim());
-  const body=rows.slice(headIdx+1);
+  let body=rows.slice(headIdx+1);
 
   const find=(pats)=>{
     for(let i=0;i<head.length;i++) if(pats.some(p=>p.test(head[i]))) return i;
     return -1;
   };
   const iDate=find([/日期/,/时间/,/date/i]);
-  const iKind=find([/类型/,/方向/,/收支/,/收\/支/,/type/i]);
+  const iTypeCol=find([/^类型$/]);
+  const iDirCol=find([/^方向$/]);
+  /* 统一表头里同时有「类型」(模块名) 和「方向」(收入/支出、收礼/送礼…) → 方向优先 */
+  const iKind=iDirCol>=0?iDirCol:find([/类型/,/方向/,/收支/,/收\/支/,/type/i]);
   const iCat =find([/分类/,/类别/,/事件/,/用途/,/category/i]);
   const iAmt =find([/金额/,/amount/i]);
-  const iNote=find([/备注/,/摘要/,/说明/,/note/i]);
+  const iNote=find([/备注/,/说明/,/note/i]);
+  const iSum =find([/摘要/,/summary/i]);
   const iPerson=find([/对方/,/对象/,/姓名/,/人名/,/person/i]);
   const iPaid=find([/已还/,/已收/,/已归还/,/paid/i]);
   const iDue=find([/还款日/,/到期/,/due/i]);
   const iStatus=find([/状态/,/是否/,/status/i]);
   const iGift =find([/礼品/,/礼物/,/物品/,/gift/i]);
   const iPay =find([/支付方式/,/支付账户/,/入账账户/,/支付/,/账户/,/pay/i]);
+
+  /* 统一表头：若「类型」列写的是模块名（收支/礼金/借款/尾款），只导入属于本模块的行 */
+  const KNOWN_TYPE={'收支':'flow','收入支出':'flow','流水':'flow','礼金':'gift','人情礼金':'gift','借款':'loan','借款还款':'loan','尾款':'tail','尾款货款':'tail'};
+  if(iTypeCol>=0){
+    const tv=body.map(r=>String(r[iTypeCol]==null?'':r[iTypeCol]).trim()).filter(Boolean);
+    if(tv.length&&tv.every(v=>KNOWN_TYPE[v])){
+      body=body.filter(r=>{
+        const v=String(r[iTypeCol]==null?'':r[iTypeCol]).trim();
+        return !v||!KNOWN_TYPE[v]||KNOWN_TYPE[v]===mod;
+      });
+    }
+  }
 
   // 判断是否识别到表头（日期+金额都识别到 → 认为有表头）
   const hasHeader = (iDate>=0 && iAmt>=0);
@@ -6199,7 +6301,7 @@ function doImportRows(rows,label,mod,sheetInfo){
       const amtRaw=pick(r,iAmt,3);
       const amount=parseAmount(amtRaw);
       const cat=pick(r,iCat,2)||'其他';
-      const note=iNote>=0?pick(r,iNote,-1):'';
+      const note=(iNote>=0?pick(r,iNote,-1):'')||(iSum>=0?pick(r,iSum,-1):'');
       const pay=iPay>=0?pick(r,iPay,-1):'';
       if(!rawDate){bump('缺少日期');skipped.push(r);return;}
       if(!date){bump('日期无法识别：'+rawDate);skipped.push(r);return;}
@@ -6222,7 +6324,7 @@ function doImportRows(rows,label,mod,sheetInfo){
       const person=pick(r,iPerson,2);
       const paid=iPaid>=0?parseAmount(pick(r,iPaid,-1)):0;
       const due=iDue>=0?cellDate(pick(r,iDue,-1)):'';
-      const note=iNote>=0?pick(r,iNote,-1):'';
+      const note=(iNote>=0?pick(r,iNote,-1):'')||(iSum>=0?pick(r,iSum,-1):'');
       const pay=iPay>=0?pick(r,iPay,-1):'';
       if(!rawDate){bump('缺少日期');skipped.push(r);return;}
       if(!date){bump('日期无法识别：'+rawDate);skipped.push(r);return;}
@@ -6248,7 +6350,9 @@ function doImportRows(rows,label,mod,sheetInfo){
       const evName=pick(r,iCat,2);
       const person=pick(r,iPerson,3);
       const stRaw=iStatus>=0?pick(r,iStatus,-1):'';
-      const note=iNote>=0?pick(r,iNote,-1):'';
+      const sumRaw=iSum>=0?pick(r,iSum,-1):'';
+      const side=/女/.test(sumRaw)?'female':(/男/.test(sumRaw)?'male':giftSide);
+      const note=(iNote>=0?pick(r,iNote,-1):'')||(/^[男女]方$/.test(sumRaw)?'':sumRaw);
       const giftV=iGift>=0?pick(r,iGift,-1):'';
       const pay=iPay>=0?pick(r,iPay,-1):'';
       if(!rawDate){bump('缺少日期');skipped.push(r);return;}
@@ -6259,9 +6363,9 @@ function doImportRows(rows,label,mod,sheetInfo){
       const ev=evByName[evName]||'other';
       const settled=!(/待回|未回|未结清|未还|unsettled/i.test(stRaw));
       const absAmt=Math.abs(amount);
-      const dup=state.gifts.some(x=>x.date===date&&x.dir===dir&&x.person===person&&Number(x.amount)===absAmt&&(x.note||'')===note);
+      const dup=state.gifts.some(x=>gSide(x)===side&&x.date===date&&x.dir===dir&&x.person===person&&Number(x.amount)===absAmt&&(x.note||'')===note);
       if(dup){bump('重复记录');skipped.push(r);return;}
-      state.gifts.push({id:Date.now()+Math.floor(Math.random()*100000),dir,ev,person,amount:absAmt,date,settled,note,gift:giftV,pay});
+      state.gifts.push({id:Date.now()+Math.floor(Math.random()*100000),dir,ev,person,amount:absAmt,date,settled,note,gift:giftV,pay,side});
       if(pay&&acctIndex(pay)>=0) acctApply(pay, dir==='receive'?absAmt:(-absAmt));
       added.push(1);
     });
